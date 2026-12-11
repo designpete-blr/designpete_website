@@ -1547,7 +1547,7 @@
   "note": "",
   "name": "WDO Blog 2",
   "box": [
-   262,
+   548,
    200
   ]
  },
@@ -1560,33 +1560,7 @@
   "note": "",
   "name": "WDO Blog 3",
   "box": [
-   262,
-   200
-  ]
- },
- {
-  "id": "people-28",
-  "page": "People",
-  "url": "#people",
-  "section": "\"In the news and on stage\"",
-  "photo": "04 Podcast",
-  "note": "",
-  "name": "WDO Blog 4",
-  "box": [
-   262,
-   200
-  ]
- },
- {
-  "id": "people-29",
-  "page": "People",
-  "url": "#people",
-  "section": "\"In the news and on stage\"",
-  "photo": "05 Panel",
-  "note": "",
-  "name": "WDO Blog 5",
-  "box": [
-   262,
+   548,
    200
   ]
  },
