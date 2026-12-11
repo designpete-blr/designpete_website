@@ -19,7 +19,7 @@ Live: https://designpetewebsite.vercel.app/ (Vercel auto-deploys every push to `
   `photos.json` is the same list as data (the build uses it for alt text).
 - Each slot also has a friendlier file name (`name` in photos.json, "File name" in photos.csv), which
   the grey boxes show. A photo can be named either way: `Evening crowd.jpg` or `home-03.jpg`.
-  Case, colons, dashes and underscores are ignored when matching.
+  Case, commas, colons, dashes and underscores are ignored when matching.
 - To add photos: put them in one folder (any of jpg/png/webp/heic), then run `python3 tools/add_photos.py <folder>` (needs Pillow). It resizes them to WebP in `img/`.
   Then `python3 build.py`, and commit `img/` and `index.html`. Files that don't match a slot are skipped and listed.
 - Slots inside repeating lists (research tabs, voices, objects, rig steps, insights, team, partners) get their

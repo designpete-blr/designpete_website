@@ -4,7 +4,7 @@ Usage:  python3 tools/add_photos.py /path/to/photo-folder
 
 Every file in the folder whose name matches a photo's name in photos.json
 (for example "Evening crowd.jpg") or its slot (home-03.jpg) is resized and
-saved as img/<slot>.webp. Case, colons, dashes and underscores don't matter,
+saved as img/<slot>.webp. Case, commas, colons, dashes and underscores don't matter,
 so "Map - Bengaluru city.jpg" matches "Map: Bengaluru city".
 Files with other names are skipped and listed. Re-running replaces
 existing photos. Then run `python3 build.py` and commit img/ and index.html.
@@ -24,7 +24,7 @@ OUT = os.path.join(HERE, 'img')
 
 def norm(s):
     s = s.lower().replace('\u2019', "'").replace('\u2018', "'")
-    return re.sub(r'\s+', ' ', re.sub(r'[:/\\\-_]', ' ', s)).strip()
+    return re.sub(r'\s+', ' ', re.sub(r'[:,/\\\-_]', ' ', s)).strip()
 
 LOOKUP = {}
 for c in CATALOG.values():
