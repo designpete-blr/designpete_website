@@ -6,13 +6,17 @@ CATALOG = json.load(open(os.path.join(HERE, 'photos.json')))
 ALT = {c['id']: c['photo'] for c in CATALOG}
 FIT = {c['id']: c['fit'] for c in CATALOG if c.get('fit')}
 NAME = {c['id']: c.get('name', c['id']) for c in CATALOG}
-IMG = {}
+IMG, DARK = {}, {}
 IMGDIR = os.path.join(HERE, 'img')
 for fn in sorted(os.listdir(IMGDIR)) if os.path.isdir(IMGDIR) else []:
     stem, ext = os.path.splitext(fn)
-    if stem in ALT and ext.lower() in ('.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif', '.svg'):
-        v = hashlib.md5(open(os.path.join(IMGDIR, fn), 'rb').read()).hexdigest()[:8]
+    if ext.lower() not in ('.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif', '.svg'):
+        continue
+    v = hashlib.md5(open(os.path.join(IMGDIR, fn), 'rb').read()).hexdigest()[:8]
+    if stem in ALT:
         IMG[stem] = f'img/{fn}?v={v}'
+    elif stem.endswith('-dark') and stem[:-5] in ALT:  # white logo for the dark footer
+        DARK[stem[:-5]] = f'img/{fn}?v={v}'
 PAGES = [('Main', 'home'), ('Perspectives', 'perspectives'), ('Markets-Bazaars', 'markets-bazaars'),
          ('Modern-City-Life', 'cities-urban-life'), ('India-Indianness', 'india-indianness'),
          ('Brand-Bengaluru', 'brand-bengaluru'), ('Place', 'place'), ('Proposal', 'proposal'),
@@ -101,8 +105,8 @@ function paintPhotos(root){root.querySelectorAll('[data-img]').forEach(el=>{cons
   el.classList.add('has-img');el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');if(lab)lab.style.visibility='hidden';return;}
  if(el.querySelector('.phid'))return;const t=document.createElement('b');t.className='phid';t.textContent=NAME[id]||id;t.title=id;
  if(lab){lab.prepend(t);}else{t.style.cssText='position:absolute;top:10px;left:10px';if(getComputedStyle(el).position==='static')el.style.position='relative';el.append(t);}});
-root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=IMG[id];if(!src)return;const st=el.style;
- st.backgroundColor='#FFFFFF';st.backgroundImage='url("'+src+'")';st.backgroundSize='contain';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';st.backgroundOrigin='content-box';st.padding='6px';st.color='transparent';st.borderColor='#FFFFFF';
+root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=DARK[id]||IMG[id];if(!src)return;const st=el.style;
+ st.backgroundColor='transparent';st.backgroundImage='url("'+src+'")';st.backgroundSize='contain';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';st.backgroundOrigin='content-box';st.padding='4px';st.color='transparent';st.borderColor='transparent';
  el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');});}
 const COLS=['#EFC7BB','#EAC84E','#30C8F4'];
 let DB=null,CDATA=null,CERR=false;
@@ -220,7 +224,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #1
 {RUNTIME}
 const T={{{",".join(jsstr(p)+":"+jsstr(tpls[p]) for _,p in PAGES)}}};
 const TITLES={json.dumps(TITLES)};
-const IMG={jsstr(IMG)},ALT={jsstr(ALT)},FIT={jsstr(FIT)},NAME={jsstr(NAME)};
+const IMG={jsstr(IMG)},DARK={jsstr(DARK)},ALT={jsstr(ALT)},FIT={jsstr(FIT)},NAME={jsstr(NAME)};
 {chr(10).join(comps)}
 {ENGINE}
 }}

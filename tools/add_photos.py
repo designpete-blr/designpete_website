@@ -13,7 +13,7 @@ Files with other names are skipped and listed. Re-running replaces
 existing photos. Then run `python3 build.py` and commit img/ and index.html.
 """
 import json, os, re, sys
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
 try:  # iPhone photos
     import pillow_heif
@@ -51,6 +51,23 @@ def crop_to_box(im, box, focus):
     y = min(max(round(focus[1] * h - ch / 2), 0), h - ch)
     return im.crop((x, y, x + cw, y + ch))
 
+def footer_version(im):
+    """White, transparent-background copy of a logo for the dark footer:
+    darker ink becomes more opaque white, white and transparent areas vanish."""
+    im = im.convert('RGBA')
+    r, g, b, a = im.split()
+    lum = Image.merge('RGB', (r, g, b)).convert('L')
+    ink = lum.point(lambda v: max(0, min(255, round((255 - v) * 1.6))))
+    alpha = ImageChops.multiply(ink, a)
+    out = Image.new('RGBA', im.size, (255, 255, 255, 0))
+    out.putalpha(alpha)
+    return out
+
+def save_footer(im, stem):
+    im = im.copy()
+    im.thumbnail((LOGO_SIDE,) * 2, Image.LANCZOS)
+    footer_version(im).save(os.path.join(OUT, stem + '-dark.webp'), 'WEBP', quality=90, method=6)
+
 def main(folder):
     os.makedirs(OUT, exist_ok=True)
     done, skipped, failed, seen = [], [], [], {}
@@ -74,6 +91,8 @@ def main(folder):
                 failed.append(f'{fn}: SVG contains script; not added')
                 continue
             open(os.path.join(OUT, stem + '.svg'), 'wb').write(data)
+            import cairosvg, io
+            save_footer(Image.open(io.BytesIO(cairosvg.svg2png(bytestring=data, output_width=LOGO_SIDE))), stem)
             done.append(f'{fn} -> {stem} (SVG, copied as is)')
             continue
         try:
@@ -82,6 +101,8 @@ def main(folder):
             if not logo:
                 im = crop_to_box(im, CATALOG[stem]['box'], FOCUS.get(stem, (0.5, 0.5)))
             im.thumbnail((LOGO_SIDE,) * 2 if logo else (MAX_SIDE,) * 2, Image.LANCZOS)
+            if logo:
+                save_footer(im, stem)
             if im.mode not in ('RGB', 'RGBA'):
                 im = im.convert('RGBA' if 'A' in im.getbands() or logo else 'RGB')
             for old in os.listdir(OUT):
