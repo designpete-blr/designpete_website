@@ -13,7 +13,7 @@ Files with other names are skipped and listed. Re-running replaces
 existing photos. Then run `python3 build.py` and commit img/ and index.html.
 """
 import json, os, re, sys
-from PIL import Image, ImageChops, ImageOps
+from PIL import Image, ImageOps
 
 try:  # iPhone photos
     import pillow_heif
@@ -52,16 +52,19 @@ def crop_to_box(im, box, focus):
     return im.crop((x, y, x + cw, y + ch))
 
 def footer_version(im):
-    """White, transparent-background copy of a logo for the dark footer:
-    darker ink becomes more opaque white, white and transparent areas vanish."""
-    im = im.convert('RGBA')
-    r, g, b, a = im.split()
-    lum = Image.merge('RGB', (r, g, b)).convert('L')
-    ink = lum.point(lambda v: max(0, min(255, round((255 - v) * 1.6))))
-    alpha = ImageChops.multiply(ink, a)
-    out = Image.new('RGBA', im.size, (255, 255, 255, 0))
-    out.putalpha(alpha)
-    return out
+    """Colour copy of a logo for the dark footer. Colours stay as they are;
+    only near-neutral dark ink (black or grey text) is flipped to light so it
+    shows on black. Transparency is kept."""
+    import numpy as np
+    a = np.asarray(im.convert('RGBA')).astype(np.float32)
+    rgb = a[..., :3]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
+    lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
+    flip = (sat < 0.2) & (lum < 140)
+    rgb[flip] = 255 - rgb[flip]
+    a[..., :3] = rgb
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 
 def save_footer(im, stem):
     im = im.copy()
