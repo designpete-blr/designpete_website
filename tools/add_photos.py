@@ -58,6 +58,8 @@ def footer_version(im):
     import numpy as np
     a = np.asarray(im.convert('RGBA')).astype(np.float32)
     rgb = a[..., :3]
+    if a[..., 3].min() == 255:  # no transparency: knock out the white background
+        a[..., 3] = np.where(rgb.min(-1) > 235, 0, 255)
     mx, mn = rgb.max(-1), rgb.min(-1)
     sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
     lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
