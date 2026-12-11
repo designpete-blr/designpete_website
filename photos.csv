@@ -1,0 +1,133 @@
+File name,Page,Where on the page,Photo,Shape,Box on desktop (px),Min. photo width (px),Notes,Link
+home-01,Home,"Top of the page (hero, full width)","Veerapillai Street, from dawn setup to dusk rush",Very wide (panorama),1360 × 560,2000,Planned as a looping film; a still photo works for now,https://designpetewebsite.vercel.app/#home
+home-02,Home,"""This market is very very Bengaluru!"" — three cards",Jewellers and tailors at work,Landscape,336 × 260,800,,https://designpetewebsite.vercel.app/#home
+home-03,Home,"""This market is very very Bengaluru!"" — three cards",Evening crowd on the street,Landscape,336 × 260,800,,https://designpetewebsite.vercel.app/#home
+home-04,Home,"""This market is very very Bengaluru!"" — three cards",Visitors at a street stall,Landscape,336 × 260,800,,https://designpetewebsite.vercel.app/#home
+home-05,Home,"""Bengaluru + Markets + Design""",One image as an icon of Bengaluru,Landscape,528 × 400,1100,,https://designpetewebsite.vercel.app/#home
+home-06,Home,"""The land of Petes, Kote & Kere"" — left",Map of the old petes and the new market hubs,Landscape,528 × 400,1100,,https://designpetewebsite.vercel.app/#home
+home-07,Home,"""The land of Petes, Kote & Kere"" — right",Collage of everyday designed objects of Bengaluru,Landscape,528 × 400,1100,,https://designpetewebsite.vercel.app/#home
+home-08,Home,"""Many Opportunities"" — five cards",Opportunity 01: designing local experiences of global standards for the city,Square-ish,205 × 200,800,The big number sits on the bottom-left of the photo,https://designpetewebsite.vercel.app/#home
+home-09,Home,"""Many Opportunities"" — five cards",Opportunity 02: a signature brand of marketplaces for the city,Square-ish,205 × 200,800,The big number sits on the bottom-left of the photo,https://designpetewebsite.vercel.app/#home
+home-10,Home,"""Many Opportunities"" — five cards","Opportunity 03: social, cultural and economic evolution by design",Square-ish,205 × 200,800,The big number sits on the bottom-left of the photo,https://designpetewebsite.vercel.app/#home
+home-11,Home,"""Many Opportunities"" — five cards",Opportunity 04: measuring the impact of design for the city,Square-ish,205 × 200,800,The big number sits on the bottom-left of the photo,https://designpetewebsite.vercel.app/#home
+home-12,Home,"""Many Opportunities"" — five cards",Opportunity 05: a new relationship between the city and its design community,Square-ish,205 × 200,800,The big number sits on the bottom-left of the photo,https://designpetewebsite.vercel.app/#home
+perspectives-01,Perspectives,Markets section — full-width photo,An Asian local market,Very wide (panorama),1360 × 560,2000,,https://designpetewebsite.vercel.app/#perspectives
+perspectives-02,Perspectives,Markets section — three cards,Farmers market,Landscape,357 × 260,800,,https://designpetewebsite.vercel.app/#perspectives
+perspectives-03,Perspectives,Markets section — three cards,Pop-up market,Landscape,357 × 260,800,,https://designpetewebsite.vercel.app/#perspectives
+perspectives-04,Perspectives,Markets section — three cards,Flea market,Landscape,357 × 260,800,,https://designpetewebsite.vercel.app/#perspectives
+perspectives-05,Perspectives,India section — photo tiles,Festival crowd (large tile),Square-ish,550 × 460,1100,Text sits on top of these tiles,https://designpetewebsite.vercel.app/#perspectives
+perspectives-06,Perspectives,India section — photo tiles,Bargaining,Very wide (panorama),550 × 220,1100,Text sits on top of these tiles,https://designpetewebsite.vercel.app/#perspectives
+perspectives-07,Perspectives,India section — photo tiles,Street food,Square-ish,265 × 220,800,Text sits on top of these tiles,https://designpetewebsite.vercel.app/#perspectives
+markets-01,Markets & Bazaars,"Top of the page (hero, full width)","Asian local market: culture, trade and tourists",Very wide (panorama),1440 × 560,2000,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-02,Markets & Bazaars,"Intro, next to ""The True Story of a Place""","A local market, up close",Square-ish,532 × 588,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-03,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","01 Souk, Marrakech",Square-ish,552 × 456,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-04,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","02 Grand bazaar, Istanbul",Portrait,268 × 456,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-05,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","03 Spice market, Istanbul",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-06,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","04 Floating market, Damnoen Saduak, Thailand",Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-07,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","05 Night market, Shilin, Taipei",Square-ish,552 × 456,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-08,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","06 Hawker centre, Singapore",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-09,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)",07 Food truck market (street-food park),Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-10,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","08 Street food market, Bangkok",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-11,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)",09 Farmers’ market (weekend harvest market),Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-12,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","10 Flea market, Marché aux Puces, Paris",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-13,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)",11 Pop-up market (independent makers),Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-14,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","12 Christmas market, Nuremberg",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-15,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","13 Mercado, La Boqueria, Barcelona",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-16,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","14 Covered food hall, Borough Market, London",Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-17,Markets & Bazaars,"""Types of markets"" — Around the world (01–15)","15 Wet market, Hong Kong",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-18,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","16 Flower market, KR Market, Bengaluru",Square-ish,552 × 456,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-19,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","17 Covered market, Russell Market, Bengaluru",Portrait,268 × 456,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-20,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","18 Textile market, Chickpet, Bengaluru",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-21,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","19 Antique market, Chor Bazaar, Mumbai",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-22,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","20 Book market, College Street, Kolkata",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-23,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","21 Craft bazaar, Dilli Haat, New Delhi",Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-24,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","22 Weekly santhe, village market, Karnataka",Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-25,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","23 Temple fair (jatre), Kadalekai Parishe, Bengaluru",Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+markets-26,Markets & Bazaars,"""Types of markets"" — Across India (16–24)","24 Art fair, Chitra Santhe, Bengaluru",Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#markets-bazaars
+cities-01,Cities & Urban Life,"Top of the page (hero, full width)","City life: crowds, streets and public spaces",Very wide (panorama),1440 × 560,2000,,https://designpetewebsite.vercel.app/#cities-urban-life
+cities-02,Cities & Urban Life,"01 ""Experience Centres of Human Civilisation""","Migrants, students and travellers in the city",Landscape,437 × 280,900,,https://designpetewebsite.vercel.app/#cities-urban-life
+cities-03,Cities & Urban Life,"""Consuming a Place""",Streets and squares as experiences,Landscape,437 × 280,900,,https://designpetewebsite.vercel.app/#cities-urban-life
+india-01,India & Indianness,"Top of the page (hero, full width)",A neighbourhood market street in India,Very wide (panorama),1440 × 560,2000,,https://designpetewebsite.vercel.app/#india-indianness
+india-02,India & Indianness,"""Read the street"" — The rules nobody writes down",Wide photo of a market street,Landscape,670 × 520,1300,Numbered hotspots sit on top of this photo; they may need moving to match it,https://designpetewebsite.vercel.app/#india-indianness
+brand-01,Brand Bengaluru,"Top of the page (hero, full width)",Bengaluru: the city and its people,Very wide (panorama),1440 × 560,2000,,https://designpetewebsite.vercel.app/#brand-bengaluru
+brand-02,Brand Bengaluru,"""Bengaluru initiatives"" timeline",01 BLR Hubba (January),Portrait,552 × 709,1100,,https://designpetewebsite.vercel.app/#brand-bengaluru
+brand-03,Brand Bengaluru,"""Bengaluru initiatives"" timeline",03 Bengaluru Jatre (December),Portrait,268 × 709,800,,https://designpetewebsite.vercel.app/#brand-bengaluru
+brand-04,Brand Bengaluru,"""Bengaluru initiatives"" timeline","05 Kadalekai Parishe, Bull Temple, Basavanagudi",Portrait,552 × 681,1100,,https://designpetewebsite.vercel.app/#brand-bengaluru
+brand-05,Brand Bengaluru,"""Bengaluru initiatives"" timeline","07 Bengaluru Karaga, Dharmaraya Swamy Temple, Nagarathpete",Portrait,268 × 681,800,,https://designpetewebsite.vercel.app/#brand-bengaluru
+place-01,Place,"""Design Context"" — four maps, city to street",Map: Bengaluru city,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#place
+place-02,Place,"""Design Context"" — four maps, city to street",Map: Bengaluru markets,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#place
+place-03,Place,"""Design Context"" — four maps, city to street",Map: Commercial Street shopping district,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#place
+place-04,Place,"""Design Context"" — four maps, city to street",Map: Veerapillai Street,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#place
+place-05,Place,Research tabs — the image shown under each tab,"""What we saw"" tab: photo grid of the street",Landscape,553 × 300,1100,Only visible when that tab is selected,https://designpetewebsite.vercel.app/#place
+place-06,Place,Research tabs — the image shown under each tab,"""What we mapped"" tab: a map",Landscape,553 × 300,1100,Only visible when that tab is selected,https://designpetewebsite.vercel.app/#place
+place-07,Place,Research tabs — the image shown under each tab,"""What we learnt"" tab: Keep / Eliminate / Seek diagram",Landscape,553 × 300,1100,Only visible when that tab is selected,https://designpetewebsite.vercel.app/#place
+place-08,Place,Research tabs — the image shown under each tab,"""How we worked"" tab: the team on a street walk",Landscape,553 × 300,1100,Only visible when that tab is selected,https://designpetewebsite.vercel.app/#place
+place-09,Place,"""What we heard"" tab — In their own words",Portrait: the jeweller,Landscape,335 × 260,800,"Only visible on the ""What we heard"" tab; needs consent",https://designpetewebsite.vercel.app/#place
+place-10,Place,"""What we heard"" tab — In their own words",Portrait: the porter (Part C),Landscape,335 × 260,800,"Only visible on the ""What we heard"" tab; needs consent",https://designpetewebsite.vercel.app/#place
+place-11,Place,"""What we heard"" tab — In their own words",Portrait: the regular buyer,Landscape,335 × 260,800,"Only visible on the ""What we heard"" tab; needs consent",https://designpetewebsite.vercel.app/#place
+place-12,Place,"""Objects, and the unspoken rules"" — big photo","Wide photo of a shopfront showing the lemon and chilli charm, wall shrine, hand-painted price board and display rig",Landscape,613 × 400,1200,Four numbered hotspots sit on top; they may need moving to match,https://designpetewebsite.vercel.app/#place
+place-13,Place,"""Objects, and the unspoken rules"" — archive grid",Sign painter's brush,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-14,Place,"""Objects, and the unspoken rules"" — archive grid",Coloured tarps,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-15,Place,"""Objects, and the unspoken rules"" — archive grid",Gunny sack stencils,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-16,Place,"""Objects, and the unspoken rules"" — archive grid",Bargaining gestures,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-17,Place,"""Objects, and the unspoken rules"" — archive grid",Jeweller's scale,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-18,Place,"""Objects, and the unspoken rules"" — archive grid",Worn threshold,Square-ish,162 × 150,800,The Objects / Cues filter hides some of these,https://designpetewebsite.vercel.app/#place
+place-19,Place,"""How it’s made"" — the makeshift display rig, four steps",Step 01: pipes slotted into the step,Square-ish,130 × 130,800,Planned as short loops; still photos work for now,https://designpetewebsite.vercel.app/#place
+place-20,Place,"""How it’s made"" — the makeshift display rig, four steps",Step 02: plank laid across,Square-ish,130 × 130,800,Planned as short loops; still photos work for now,https://designpetewebsite.vercel.app/#place
+place-21,Place,"""How it’s made"" — the makeshift display rig, four steps",Step 03: tarp tied overhead,Square-ish,130 × 130,800,Planned as short loops; still photos work for now,https://designpetewebsite.vercel.app/#place
+place-22,Place,"""How it’s made"" — the makeshift display rig, four steps",Step 04: wares set out,Square-ish,130 × 130,800,Planned as short loops; still photos work for now,https://designpetewebsite.vercel.app/#place
+place-23,Place,"""How it’s made""",Exploded drawing of the display rig,Landscape,465 × 220,900,,https://designpetewebsite.vercel.app/#place
+place-24,Place,"""Ten insights"" — one small image per insight",Insight 01: Six streets in one,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-25,Place,"""Ten insights"" — one small image per insight",Insight 02: Parking has taken the residential frontage,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-26,Place,"""Ten insights"" — one small image per insight",Insight 03: Display and parking fight for one edge,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-27,Place,"""Ten insights"" — one small image per insight",Insight 04: Goodwill is infrastructure,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-28,Place,"""Ten insights"" — one small image per insight",Insight 05: Services run on office hours,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-29,Place,"""Ten insights"" — one small image per insight",Insight 06: Two populations,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-30,Place,"""Ten insights"" — one small image per insight",Insight 07: Heritage at body scale,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-31,Place,"""Ten insights"" — one small image per insight",Insight 08: Affordability is identity,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-32,Place,"""Ten insights"" — one small image per insight",Insight 09: Evenings peak in A and C,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-33,Place,"""Ten insights"" — one small image per insight",Insight 10: The street can be shared,Square-ish,88 × 88,800,,https://designpetewebsite.vercel.app/#place
+place-34,Place,"""Inspirations"" — one image per category",Traditional markets from around the world,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-35,Place,"""Inspirations"" — one image per category",Commercial streets from around the world,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-36,Place,"""Inspirations"" — one image per category",Special markets from around the world,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-37,Place,"""Inspirations"" — one image per category",Street art,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-38,Place,"""Inspirations"" — one image per category",Bengaluru and design,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-39,Place,"""Inspirations"" — one image per category",Urban revitalisation,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-40,Place,"""Inspirations"" — one image per category",Untold stories,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-41,Place,"""Inspirations"" — one image per category",Smart technology,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+place-42,Place,"""Inspirations"" — one image per category",Community engagement,Landscape,307 × 150,800,One photo or a collage of the five examples listed under it,https://designpetewebsite.vercel.app/#place
+proposal-01,Proposal,"""Design Vision"" — full width",Vision visual: Veerapillai Street as a Designpete,Very wide (panorama),1360 × 520,2000,,https://designpetewebsite.vercel.app/#proposal
+people-01,People,"""Designpete Vision Team"" — portraits",Portrait: Abhijit Bansod,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-02,People,"""Designpete Vision Team"" — portraits",Portrait: Manu Neelakandhan,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-03,People,"""Designpete Vision Team"" — portraits",Portrait: Tulip Sinha,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-04,People,"""Designpete Vision Team"" — portraits",Portrait: Snigdha Rao,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-05,People,"""Designpete Vision Team"" — portraits",Portrait: Shriya Dinesh,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-06,People,"""Designpete Vision Team"" — portraits",Portrait: Muhammed Shariq,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-07,People,"""Designpete Vision Team"" — portraits",Portrait: Tanay Raje,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-08,People,"""Designpete Vision Team"" — portraits",Portrait: Priya Jaiswal,Square-ish,265 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-09,People,"""Designpete Vision Team"" — below the portraits",Team photo,Very wide (panorama),733 × 300,1500,,https://designpetewebsite.vercel.app/#people
+people-10,People,"""Designpete Vision Team"" — below the portraits",Behind the scenes,Square-ish,367 × 300,800,,https://designpetewebsite.vercel.app/#people
+people-11,People,"""Program Partners"" — logos",Logo: GBA (Greater Bengaluru Authority),Landscape,171 × 90,800,"Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",https://designpetewebsite.vercel.app/#people
+people-12,People,"""Program Partners"" — logos","Logo: WDP BLR (World Design Protopolis, Bengaluru Secretariat)",Landscape,171 × 90,800,"Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",https://designpetewebsite.vercel.app/#people
+people-13,People,"""Program Partners"" — logos","Logo: ADI (Association of Designers of India, Bengaluru)",Landscape,171 × 90,800,"Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",https://designpetewebsite.vercel.app/#people
+people-14,People,"""Program Partners"" — logos",Logo: WDO (World Design Organization),Landscape,171 × 90,800,"Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",https://designpetewebsite.vercel.app/#people
+people-15,People,"""Program Partners"" — logos",Logo: Srishti Manipal Institute (MAHE),Landscape,171 × 90,800,"Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",https://designpetewebsite.vercel.app/#people
+people-16,People,"""How the work was made""",Street walks,Square-ish,552 × 456,1100,,https://designpetewebsite.vercel.app/#people
+people-17,People,"""How the work was made""",Shopkeeper interviews,Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#people
+people-18,People,"""How the work was made""",Mapping sessions,Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#people
+people-19,People,"""How the work was made""",Workshops,Very wide (panorama),552 × 220,1100,,https://designpetewebsite.vercel.app/#people
+people-20,People,"""How the work was made""",Team reviews,Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#people
+people-21,People,"""How the work was made""",Stakeholder workshop,Square-ish,268 × 220,800,,https://designpetewebsite.vercel.app/#people
+people-22,People,"""Exhibitions""",Exhibition 01 photo,Landscape,357 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-23,People,"""Exhibitions""",Exhibition 02 photo,Landscape,357 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-24,People,"""Exhibitions""",Exhibition 03 photo,Landscape,357 × 240,800,,https://designpetewebsite.vercel.app/#people
+people-25,People,"""In the news and on stage""",Featured: WDO blog post image,Landscape,606 × 420,1200,,https://designpetewebsite.vercel.app/#people
+people-26,People,"""In the news and on stage""",02 Talk,Landscape,262 × 200,800,,https://designpetewebsite.vercel.app/#people
+people-27,People,"""In the news and on stage""",03 Article,Landscape,262 × 200,800,,https://designpetewebsite.vercel.app/#people
+people-28,People,"""In the news and on stage""",04 Podcast,Landscape,262 × 200,800,,https://designpetewebsite.vercel.app/#people
+people-29,People,"""In the news and on stage""",05 Panel,Landscape,262 × 200,800,,https://designpetewebsite.vercel.app/#people
+brief-01,Intervention brief,Top of the page (full width),Concept render: what the street looks like with this project,Very wide (panorama),1360 × 520,2000,"The brief page is a template, currently filled in for L2 Street Pergola",https://designpetewebsite.vercel.app/#brief
+brief-02,Intervention brief,"""Overview"" — three small images",Photo of the site,Landscape,223 × 160,800,,https://designpetewebsite.vercel.app/#brief
+brief-03,Intervention brief,"""Overview"" — three small images",Map of the site,Landscape,223 × 160,800,,https://designpetewebsite.vercel.app/#brief
+brief-04,Intervention brief,"""Overview"" — three small images",Quote card or photo of the person quoted,Landscape,223 × 160,800,,https://designpetewebsite.vercel.app/#brief
+brief-05,Intervention brief,"""Brief""",Annotated plan or section drawing,Landscape,709 × 420,1400,,https://designpetewebsite.vercel.app/#brief

@@ -1,6 +1,17 @@
-import re, json, urllib.parse, os
+import re, json, urllib.parse, os, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(os.path.join(HERE, 'src'))
+# Photos: img/<id>.<ext> fills the placeholder tagged data-img="<id>". photos.json lists every slot.
+CATALOG = json.load(open(os.path.join(HERE, 'photos.json')))
+ALT = {c['id']: c['photo'] for c in CATALOG}
+FIT = {c['id']: c['fit'] for c in CATALOG if c.get('fit')}
+IMG = {}
+IMGDIR = os.path.join(HERE, 'img')
+for fn in sorted(os.listdir(IMGDIR)) if os.path.isdir(IMGDIR) else []:
+    stem, ext = os.path.splitext(fn)
+    if stem in ALT and ext.lower() in ('.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif', '.svg'):
+        v = hashlib.md5(open(os.path.join(IMGDIR, fn), 'rb').read()).hexdigest()[:8]
+        IMG[stem] = f'img/{fn}?v={v}'
 PAGES = [('Main', 'home'), ('Perspectives', 'perspectives'), ('Markets-Bazaars', 'markets-bazaars'),
          ('Modern-City-Life', 'cities-urban-life'), ('India-Indianness', 'india-indianness'),
          ('Brand-Bengaluru', 'brand-bengaluru'), ('Place', 'place'), ('Proposal', 'proposal'),
@@ -81,6 +92,14 @@ const C={};
 '''
 ENGINE = r'''
 
+function paintPhotos(root){root.querySelectorAll('[data-img]').forEach(el=>{const id=el.dataset.img;if(!id)return;const src=IMG[id];
+ const lab=el.firstElementChild&&el.firstElementChild.tagName==='SPAN'?el.firstElementChild:null;
+ if(src){const st=el.style,fit=FIT[id];st.setProperty('background-image','url("'+src+'")','important');st.setProperty('background-size',fit||'cover','important');
+  st.setProperty('background-position','center','important');st.setProperty('background-repeat','no-repeat','important');st.setProperty('border-color','transparent','important');
+  if(fit){st.setProperty('background-color','#FFFFFF','important');st.setProperty('background-origin','content-box','important');st.setProperty('padding','12px','important');}
+  el.classList.add('has-img');el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');if(lab)lab.style.visibility='hidden';return;}
+ if(el.querySelector('.phid'))return;const t=document.createElement('b');t.className='phid';t.textContent=id;
+ if(lab){lab.prepend(t);}else{t.style.cssText='position:absolute;top:10px;left:10px';if(getComputedStyle(el).position==='static')el.style.position='relative';el.append(t);}});}
 const COLS=['#EFC7BB','#EAC84E','#30C8F4'];
 let DB=null,CDATA=null,CERR=false;
 function paintComments(page){const root=document.getElementById('p-'+page);const sec=root&&root.querySelector('#comments');if(!sec)return;
@@ -140,7 +159,7 @@ function walk(node,ctx){
 }
 function mount(page){const root=document.getElementById('p-'+page);const comp=new C[page]();
  const r=()=>{const open=[...root.querySelectorAll('details')].map(d=>d.open);const ctx=comp.renderVals()||{};const t=document.createElement('template');t.innerHTML=T[page];walk(t.content,ctx);root.replaceChildren(t.content);
-  root.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true;});paintComments(page);};
+  root.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true;});paintPhotos(root);paintComments(page);};
  comp.__r=r;r();}
 Object.keys(T).forEach(mount);
 const PAGES=Object.keys(T);let pending=null;
@@ -172,6 +191,7 @@ body{{margin:0;background:#FFFCF3;color:#1E1E1E;font-family:'Helvetica Neue',Hel
 img{{max-width:100%}}
 .page{{display:none}}.page.on{{display:block}}
 [hidden]{{display:none!important}}
+.phid{{display:inline-block;margin-right:6px;padding:2px 6px;background:#1E1E1E;color:#FFFCF3;font:700 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;z-index:2}}
 a,button{{transition:background-color .15s,color .15s,border-color .15s,opacity .15s}}
 a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #1E1E1E;outline-offset:3px}}
 {chr(10).join(css_all)}
@@ -185,6 +205,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #1
 {RUNTIME}
 const T={{{",".join(jsstr(p)+":"+jsstr(tpls[p]) for _,p in PAGES)}}};
 const TITLES={json.dumps(TITLES)};
+const IMG={jsstr(IMG)},ALT={jsstr(ALT)},FIT={jsstr(FIT)};
 {chr(10).join(comps)}
 {ENGINE}
 }}
@@ -193,4 +214,4 @@ const TITLES={json.dumps(TITLES)};
 </html>
 '''
 open(os.path.join(HERE, 'index.html'), 'w').write(page_html)
-print('written', len(page_html))
+print('written', len(page_html), '| photos placed:', len(IMG), 'of', len(ALT))
