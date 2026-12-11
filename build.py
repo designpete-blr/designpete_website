@@ -5,6 +5,7 @@ os.chdir(os.path.join(HERE, 'src'))
 CATALOG = json.load(open(os.path.join(HERE, 'photos.json')))
 ALT = {c['id']: c['photo'] for c in CATALOG}
 FIT = {c['id']: c['fit'] for c in CATALOG if c.get('fit')}
+NAME = {c['id']: c.get('name', c['id']) for c in CATALOG}
 IMG = {}
 IMGDIR = os.path.join(HERE, 'img')
 for fn in sorted(os.listdir(IMGDIR)) if os.path.isdir(IMGDIR) else []:
@@ -98,7 +99,7 @@ function paintPhotos(root){root.querySelectorAll('[data-img]').forEach(el=>{cons
   st.setProperty('background-position','center','important');st.setProperty('background-repeat','no-repeat','important');st.setProperty('border-color','transparent','important');
   if(fit){st.setProperty('background-color','#FFFFFF','important');st.setProperty('background-origin','content-box','important');st.setProperty('padding','12px','important');}
   el.classList.add('has-img');el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');if(lab)lab.style.visibility='hidden';return;}
- if(el.querySelector('.phid'))return;const t=document.createElement('b');t.className='phid';t.textContent=id;
+ if(el.querySelector('.phid'))return;const t=document.createElement('b');t.className='phid';t.textContent=NAME[id]||id;t.title=id;
  if(lab){lab.prepend(t);}else{t.style.cssText='position:absolute;top:10px;left:10px';if(getComputedStyle(el).position==='static')el.style.position='relative';el.append(t);}});}
 const COLS=['#EFC7BB','#EAC84E','#30C8F4'];
 let DB=null,CDATA=null,CERR=false;
@@ -205,7 +206,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #1
 {RUNTIME}
 const T={{{",".join(jsstr(p)+":"+jsstr(tpls[p]) for _,p in PAGES)}}};
 const TITLES={json.dumps(TITLES)};
-const IMG={jsstr(IMG)},ALT={jsstr(ALT)},FIT={jsstr(FIT)};
+const IMG={jsstr(IMG)},ALT={jsstr(ALT)},FIT={jsstr(FIT)},NAME={jsstr(NAME)};
 {chr(10).join(comps)}
 {ENGINE}
 }}
