@@ -65,6 +65,17 @@ def main(folder):
             failed.append(f'{fn}: same slot as {seen[stem]} ({stem}); kept {seen[stem]}')
             continue
         seen[stem] = fn
+        if fn.lower().endswith('.svg'):  # vector logos are copied as they are
+            for old in os.listdir(OUT):
+                if os.path.splitext(old)[0] == stem:
+                    os.remove(os.path.join(OUT, old))
+            data = open(os.path.join(folder, fn), 'rb').read()
+            if b'<script' in data.lower() or b'onload' in data.lower():
+                failed.append(f'{fn}: SVG contains script; not added')
+                continue
+            open(os.path.join(OUT, stem + '.svg'), 'wb').write(data)
+            done.append(f'{fn} -> {stem} (SVG, copied as is)')
+            continue
         try:
             im = ImageOps.exif_transpose(Image.open(os.path.join(folder, fn)))
             logo = CATALOG[stem].get('fit') == 'contain'
