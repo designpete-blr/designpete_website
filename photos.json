@@ -6,7 +6,11 @@
   "section": "Top of the page (hero, full width)",
   "photo": "Veerapillai Street, from dawn setup to dusk rush",
   "note": "Planned as a looping film; a still photo works for now",
-  "name": "Veerapillai Street"
+  "name": "Veerapillai Street",
+  "box": [
+   1360,
+   560
+  ]
  },
  {
   "id": "home-02",
@@ -15,7 +19,11 @@
   "section": "\"This market is very very Bengaluru!\" — three cards",
   "photo": "Jewellers and tailors at work",
   "note": "",
-  "name": "Jewellers and tailors"
+  "name": "Jewellers and tailors",
+  "box": [
+   336,
+   260
+  ]
  },
  {
   "id": "home-03",
@@ -24,7 +32,11 @@
   "section": "\"This market is very very Bengaluru!\" — three cards",
   "photo": "Evening crowd on the street",
   "note": "",
-  "name": "Evening crowd"
+  "name": "Evening crowd",
+  "box": [
+   336,
+   260
+  ]
  },
  {
   "id": "home-04",
@@ -33,7 +45,11 @@
   "section": "\"This market is very very Bengaluru!\" — three cards",
   "photo": "Visitors at a street stall",
   "note": "",
-  "name": "Visitors"
+  "name": "Visitors",
+  "box": [
+   336,
+   260
+  ]
  },
  {
   "id": "home-05",
@@ -42,7 +58,11 @@
   "section": "\"Bengaluru + Markets + Design\"",
   "photo": "One image as an icon of Bengaluru",
   "note": "",
-  "name": "Bengaluru"
+  "name": "Bengaluru",
+  "box": [
+   528,
+   400
+  ]
  },
  {
   "id": "home-06",
@@ -51,7 +71,11 @@
   "section": "\"The land of Petes, Kote & Kere\" — left",
   "photo": "Map of the old petes and the new market hubs",
   "note": "",
-  "name": "Old petes"
+  "name": "Old petes",
+  "box": [
+   528,
+   400
+  ]
  },
  {
   "id": "home-07",
@@ -60,7 +84,11 @@
   "section": "\"The land of Petes, Kote & Kere\" — right",
   "photo": "Collage of everyday designed objects of Bengaluru",
   "note": "",
-  "name": "Everyday Objects"
+  "name": "Everyday Objects",
+  "box": [
+   528,
+   400
+  ]
  },
  {
   "id": "home-08",
@@ -69,7 +97,11 @@
   "section": "\"Many Opportunities\" — five cards",
   "photo": "Opportunity 01: designing local experiences of global standards for the city",
   "note": "The big number sits on the bottom-left of the photo",
-  "name": "Opportunity 1"
+  "name": "Opportunity 1",
+  "box": [
+   205,
+   200
+  ]
  },
  {
   "id": "home-09",
@@ -78,7 +110,11 @@
   "section": "\"Many Opportunities\" — five cards",
   "photo": "Opportunity 02: a signature brand of marketplaces for the city",
   "note": "The big number sits on the bottom-left of the photo",
-  "name": "Opportunity 2"
+  "name": "Opportunity 2",
+  "box": [
+   205,
+   200
+  ]
  },
  {
   "id": "home-10",
@@ -87,7 +123,11 @@
   "section": "\"Many Opportunities\" — five cards",
   "photo": "Opportunity 03: social, cultural and economic evolution by design",
   "note": "The big number sits on the bottom-left of the photo",
-  "name": "Opportunity 3"
+  "name": "Opportunity 3",
+  "box": [
+   205,
+   200
+  ]
  },
  {
   "id": "home-11",
@@ -96,7 +136,11 @@
   "section": "\"Many Opportunities\" — five cards",
   "photo": "Opportunity 04: measuring the impact of design for the city",
   "note": "The big number sits on the bottom-left of the photo",
-  "name": "Opportunity 4"
+  "name": "Opportunity 4",
+  "box": [
+   205,
+   200
+  ]
  },
  {
   "id": "home-12",
@@ -105,7 +149,11 @@
   "section": "\"Many Opportunities\" — five cards",
   "photo": "Opportunity 05: a new relationship between the city and its design community",
   "note": "The big number sits on the bottom-left of the photo",
-  "name": "Opportunity 5"
+  "name": "Opportunity 5",
+  "box": [
+   205,
+   200
+  ]
  },
  {
   "id": "perspectives-01",
@@ -114,7 +162,11 @@
   "section": "Markets section — full-width photo",
   "photo": "An Asian local market",
   "note": "",
-  "name": "An Asian local market"
+  "name": "An Asian local market",
+  "box": [
+   1360,
+   560
+  ]
  },
  {
   "id": "perspectives-02",
@@ -123,7 +175,11 @@
   "section": "Markets section — three cards",
   "photo": "Farmers market",
   "note": "",
-  "name": "Farmers market"
+  "name": "Farmers market",
+  "box": [
+   357,
+   260
+  ]
  },
  {
   "id": "perspectives-03",
@@ -132,7 +188,11 @@
   "section": "Markets section — three cards",
   "photo": "Pop-up market",
   "note": "",
-  "name": "Pop-up market"
+  "name": "Pop-up market",
+  "box": [
+   357,
+   260
+  ]
  },
  {
   "id": "perspectives-04",
@@ -141,7 +201,11 @@
   "section": "Markets section — three cards",
   "photo": "Flea market",
   "note": "",
-  "name": "Flea market"
+  "name": "Flea market",
+  "box": [
+   357,
+   260
+  ]
  },
  {
   "id": "perspectives-05",
@@ -150,7 +214,11 @@
   "section": "India section — photo tiles",
   "photo": "Festival crowd (large tile)",
   "note": "Text sits on top of these tiles",
-  "name": "Festival crowd"
+  "name": "Festival crowd",
+  "box": [
+   550,
+   460
+  ]
  },
  {
   "id": "perspectives-06",
@@ -159,7 +227,11 @@
   "section": "India section — photo tiles",
   "photo": "Bargaining",
   "note": "Text sits on top of these tiles",
-  "name": "Bargaining"
+  "name": "Bargaining",
+  "box": [
+   550,
+   220
+  ]
  },
  {
   "id": "perspectives-07",
@@ -168,7 +240,11 @@
   "section": "India section — photo tiles",
   "photo": "Street food",
   "note": "Text sits on top of these tiles",
-  "name": "Street food"
+  "name": "Street food",
+  "box": [
+   265,
+   220
+  ]
  },
  {
   "id": "markets-01",
@@ -177,7 +253,11 @@
   "section": "Top of the page (hero, full width)",
   "photo": "Asian local market: culture, trade and tourists",
   "note": "",
-  "name": "Asian local market"
+  "name": "Asian local market",
+  "box": [
+   1440,
+   560
+  ]
  },
  {
   "id": "markets-02",
@@ -186,7 +266,11 @@
   "section": "Intro, next to \"The True Story of a Place\"",
   "photo": "A local market, up close",
   "note": "",
-  "name": "Local market"
+  "name": "Local market",
+  "box": [
+   532,
+   588
+  ]
  },
  {
   "id": "markets-03",
@@ -195,7 +279,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "01 Souk, Marrakech",
   "note": "",
-  "name": "Souk, Marrakech"
+  "name": "Souk, Marrakech",
+  "box": [
+   552,
+   456
+  ]
  },
  {
   "id": "markets-04",
@@ -204,7 +292,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "02 Grand bazaar, Istanbul",
   "note": "",
-  "name": "Grand bazaar, Istanbul"
+  "name": "Grand bazaar, Istanbul",
+  "box": [
+   268,
+   456
+  ]
  },
  {
   "id": "markets-05",
@@ -213,7 +305,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "03 Spice market, Istanbul",
   "note": "",
-  "name": "Spice market"
+  "name": "Spice market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-06",
@@ -222,7 +318,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "04 Floating market, Damnoen Saduak, Thailand",
   "note": "",
-  "name": "Floating market"
+  "name": "Floating market",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "markets-07",
@@ -231,7 +331,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "05 Night market, Shilin, Taipei",
   "note": "",
-  "name": "Night market"
+  "name": "Night market",
+  "box": [
+   552,
+   456
+  ]
  },
  {
   "id": "markets-08",
@@ -240,7 +344,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "06 Hawker centre, Singapore",
   "note": "",
-  "name": "Hawker centre"
+  "name": "Hawker centre",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-09",
@@ -249,7 +357,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "07 Food truck market (street-food park)",
   "note": "",
-  "name": "Food truck market"
+  "name": "Food truck market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-10",
@@ -258,7 +370,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "08 Street food market, Bangkok",
   "note": "",
-  "name": "Street food market"
+  "name": "Street food market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-11",
@@ -267,7 +383,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "09 Farmers’ market (weekend harvest market)",
   "note": "",
-  "name": "Farmers’ market"
+  "name": "Farmers’ market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-12",
@@ -276,7 +396,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "10 Flea market, Marché aux Puces, Paris",
   "note": "",
-  "name": "Flea market, Paris"
+  "name": "Flea market, Paris",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-13",
@@ -285,7 +409,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "11 Pop-up market (independent makers)",
   "note": "",
-  "name": "Pop-up markets"
+  "name": "Pop-up markets",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-14",
@@ -294,7 +422,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "12 Christmas market, Nuremberg",
   "note": "",
-  "name": "Christmas market"
+  "name": "Christmas market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-15",
@@ -303,7 +435,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "13 Mercado, La Boqueria, Barcelona",
   "note": "",
-  "name": "La Boqueria"
+  "name": "La Boqueria",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-16",
@@ -312,7 +448,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "14 Covered food hall, Borough Market, London",
   "note": "",
-  "name": "Borough Market"
+  "name": "Borough Market",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "markets-17",
@@ -321,7 +461,11 @@
   "section": "\"Types of markets\" — Around the world (01–15)",
   "photo": "15 Wet market, Hong Kong",
   "note": "",
-  "name": "Wet market"
+  "name": "Wet market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-18",
@@ -330,7 +474,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "16 Flower market, KR Market, Bengaluru",
   "note": "",
-  "name": "KR Market"
+  "name": "KR Market",
+  "box": [
+   552,
+   456
+  ]
  },
  {
   "id": "markets-19",
@@ -339,7 +487,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "17 Covered market, Russell Market, Bengaluru",
   "note": "",
-  "name": "Russell Market"
+  "name": "Russell Market",
+  "box": [
+   268,
+   456
+  ]
  },
  {
   "id": "markets-20",
@@ -348,7 +500,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "18 Textile market, Chickpet, Bengaluru",
   "note": "",
-  "name": "Chickpet"
+  "name": "Chickpet",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-21",
@@ -357,7 +513,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "19 Antique market, Chor Bazaar, Mumbai",
   "note": "",
-  "name": "Antique market"
+  "name": "Antique market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-22",
@@ -366,7 +526,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "20 Book market, College Street, Kolkata",
   "note": "",
-  "name": "Book market"
+  "name": "Book market",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-23",
@@ -375,7 +539,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "21 Craft bazaar, Dilli Haat, New Delhi",
   "note": "",
-  "name": "Dilli Haat"
+  "name": "Dilli Haat",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "markets-24",
@@ -384,7 +552,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "22 Weekly santhe, village market, Karnataka",
   "note": "",
-  "name": "Weekly santhe"
+  "name": "Weekly santhe",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "markets-25",
@@ -393,7 +565,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "23 Temple fair (jatre), Kadalekai Parishe, Bengaluru",
   "note": "",
-  "name": "Jatre"
+  "name": "Jatre",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "markets-26",
@@ -402,7 +578,11 @@
   "section": "\"Types of markets\" — Across India (16–24)",
   "photo": "24 Art fair, Chitra Santhe, Bengaluru",
   "note": "",
-  "name": "Art fair"
+  "name": "Art fair",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "cities-01",
@@ -411,7 +591,11 @@
   "section": "Top of the page (hero, full width)",
   "photo": "City life: crowds, streets and public spaces",
   "note": "",
-  "name": "City life"
+  "name": "City life",
+  "box": [
+   1440,
+   560
+  ]
  },
  {
   "id": "cities-02",
@@ -420,7 +604,11 @@
   "section": "01 \"Experience Centres of Human Civilisation\"",
   "photo": "Migrants, students and travellers in the city",
   "note": "",
-  "name": "Migrants"
+  "name": "Migrants",
+  "box": [
+   437,
+   280
+  ]
  },
  {
   "id": "cities-03",
@@ -429,7 +617,11 @@
   "section": "\"Consuming a Place\"",
   "photo": "Streets and squares as experiences",
   "note": "",
-  "name": "Streets and squares"
+  "name": "Streets and squares",
+  "box": [
+   437,
+   280
+  ]
  },
  {
   "id": "india-01",
@@ -438,7 +630,11 @@
   "section": "Top of the page (hero, full width)",
   "photo": "A neighbourhood market street in India",
   "note": "",
-  "name": "neighbourhood market"
+  "name": "neighbourhood market",
+  "box": [
+   1440,
+   560
+  ]
  },
  {
   "id": "india-02",
@@ -447,7 +643,11 @@
   "section": "\"Read the street\" — The rules nobody writes down",
   "photo": "Wide photo of a market street",
   "note": "Numbered hotspots sit on top of this photo; they may need moving to match it",
-  "name": "market street"
+  "name": "market street",
+  "box": [
+   670,
+   520
+  ]
  },
  {
   "id": "brand-01",
@@ -456,7 +656,11 @@
   "section": "Top of the page (hero, full width)",
   "photo": "Bengaluru: the city and its people",
   "note": "",
-  "name": "Bengaluru: the city"
+  "name": "Bengaluru: the city",
+  "box": [
+   1440,
+   560
+  ]
  },
  {
   "id": "brand-02",
@@ -465,7 +669,11 @@
   "section": "\"Bengaluru initiatives\" timeline",
   "photo": "01 BLR Hubba (January)",
   "note": "",
-  "name": "BLR Hubba"
+  "name": "BLR Hubba",
+  "box": [
+   552,
+   709
+  ]
  },
  {
   "id": "brand-03",
@@ -474,7 +682,11 @@
   "section": "\"Bengaluru initiatives\" timeline",
   "photo": "03 Bengaluru Jatre (December)",
   "note": "",
-  "name": "Bengaluru Jatre"
+  "name": "Bengaluru Jatre",
+  "box": [
+   268,
+   709
+  ]
  },
  {
   "id": "brand-04",
@@ -483,7 +695,11 @@
   "section": "\"Bengaluru initiatives\" timeline",
   "photo": "05 Kadalekai Parishe, Bull Temple, Basavanagudi",
   "note": "",
-  "name": "Kadalekai Parishe"
+  "name": "Kadalekai Parishe",
+  "box": [
+   552,
+   681
+  ]
  },
  {
   "id": "brand-05",
@@ -492,7 +708,11 @@
   "section": "\"Bengaluru initiatives\" timeline",
   "photo": "07 Bengaluru Karaga, Dharmaraya Swamy Temple, Nagarathpete",
   "note": "",
-  "name": "Bengaluru Karaga"
+  "name": "Bengaluru Karaga",
+  "box": [
+   268,
+   681
+  ]
  },
  {
   "id": "place-01",
@@ -501,7 +721,11 @@
   "section": "\"Design Context\" — four maps, city to street",
   "photo": "Map: Bengaluru city",
   "note": "",
-  "name": "Map: Bengaluru city"
+  "name": "Map: Bengaluru city",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "place-02",
@@ -510,7 +734,11 @@
   "section": "\"Design Context\" — four maps, city to street",
   "photo": "Map: Bengaluru markets",
   "note": "",
-  "name": "Map: Bengaluru markets"
+  "name": "Map: Bengaluru markets",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "place-03",
@@ -519,7 +747,11 @@
   "section": "\"Design Context\" — four maps, city to street",
   "photo": "Map: Commercial Street shopping district",
   "note": "",
-  "name": "Map: Commercial Street shopping district"
+  "name": "Map: Commercial Street shopping district",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "place-04",
@@ -528,7 +760,11 @@
   "section": "\"Design Context\" — four maps, city to street",
   "photo": "Map: Veerapillai Street",
   "note": "",
-  "name": "Map: Veerapillai Street"
+  "name": "Map: Veerapillai Street",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "place-05",
@@ -537,7 +773,11 @@
   "section": "Research tabs — the image shown under each tab",
   "photo": "\"What we saw\" tab: photo grid of the street",
   "note": "Only visible when that tab is selected",
-  "name": "What we saw"
+  "name": "What we saw",
+  "box": [
+   553,
+   300
+  ]
  },
  {
   "id": "place-06",
@@ -546,7 +786,11 @@
   "section": "Research tabs — the image shown under each tab",
   "photo": "\"What we mapped\" tab: a map",
   "note": "Only visible when that tab is selected",
-  "name": "What we mapped"
+  "name": "What we mapped",
+  "box": [
+   553,
+   300
+  ]
  },
  {
   "id": "place-07",
@@ -555,7 +799,11 @@
   "section": "Research tabs — the image shown under each tab",
   "photo": "\"What we learnt\" tab: Keep / Eliminate / Seek diagram",
   "note": "Only visible when that tab is selected",
-  "name": "What we learnt"
+  "name": "What we learnt",
+  "box": [
+   553,
+   300
+  ]
  },
  {
   "id": "place-08",
@@ -564,7 +812,11 @@
   "section": "Research tabs — the image shown under each tab",
   "photo": "\"How we worked\" tab: the team on a street walk",
   "note": "Only visible when that tab is selected",
-  "name": "How we worked"
+  "name": "How we worked",
+  "box": [
+   553,
+   300
+  ]
  },
  {
   "id": "place-09",
@@ -573,7 +825,11 @@
   "section": "\"What we heard\" tab — In their own words",
   "photo": "Portrait: the jeweller",
   "note": "Only visible on the \"What we heard\" tab; needs consent",
-  "name": "jeweller"
+  "name": "jeweller",
+  "box": [
+   335,
+   260
+  ]
  },
  {
   "id": "place-10",
@@ -582,7 +838,11 @@
   "section": "\"What we heard\" tab — In their own words",
   "photo": "Portrait: the porter (Part C)",
   "note": "Only visible on the \"What we heard\" tab; needs consent",
-  "name": "porter"
+  "name": "porter",
+  "box": [
+   335,
+   260
+  ]
  },
  {
   "id": "place-11",
@@ -591,7 +851,11 @@
   "section": "\"What we heard\" tab — In their own words",
   "photo": "Portrait: the regular buyer",
   "note": "Only visible on the \"What we heard\" tab; needs consent",
-  "name": "buyer"
+  "name": "buyer",
+  "box": [
+   335,
+   260
+  ]
  },
  {
   "id": "place-12",
@@ -600,7 +864,11 @@
   "section": "\"Objects, and the unspoken rules\" — big photo",
   "photo": "Wide photo of a shopfront showing the lemon and chilli charm, wall shrine, hand-painted price board and display rig",
   "note": "Four numbered hotspots sit on top; they may need moving to match",
-  "name": "shopfront"
+  "name": "shopfront",
+  "box": [
+   613,
+   400
+  ]
  },
  {
   "id": "place-13",
@@ -609,7 +877,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Sign painter's brush",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Sign painter"
+  "name": "Sign painter",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-14",
@@ -618,7 +890,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Coloured tarps",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Coloured tarps"
+  "name": "Coloured tarps",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-15",
@@ -627,7 +903,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Gunny sack stencils",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Gunny sack"
+  "name": "Gunny sack",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-16",
@@ -636,7 +916,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Bargaining gestures",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Bargaining gestures"
+  "name": "Bargaining gestures",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-17",
@@ -645,7 +929,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Jeweller's scale",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Jeweller's scale"
+  "name": "Jeweller's scale",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-18",
@@ -654,7 +942,11 @@
   "section": "\"Objects, and the unspoken rules\" — archive grid",
   "photo": "Worn threshold",
   "note": "The Objects / Cues filter hides some of these",
-  "name": "Worn threshold"
+  "name": "Worn threshold",
+  "box": [
+   162,
+   150
+  ]
  },
  {
   "id": "place-19",
@@ -663,7 +955,11 @@
   "section": "\"How it’s made\" — the makeshift display rig, four steps",
   "photo": "Step 01: pipes slotted into the step",
   "note": "Planned as short loops; still photos work for now",
-  "name": "Step 1"
+  "name": "Step 1",
+  "box": [
+   130,
+   130
+  ]
  },
  {
   "id": "place-20",
@@ -672,7 +968,11 @@
   "section": "\"How it’s made\" — the makeshift display rig, four steps",
   "photo": "Step 02: plank laid across",
   "note": "Planned as short loops; still photos work for now",
-  "name": "Step 2"
+  "name": "Step 2",
+  "box": [
+   130,
+   130
+  ]
  },
  {
   "id": "place-21",
@@ -681,7 +981,11 @@
   "section": "\"How it’s made\" — the makeshift display rig, four steps",
   "photo": "Step 03: tarp tied overhead",
   "note": "Planned as short loops; still photos work for now",
-  "name": "Step 3"
+  "name": "Step 3",
+  "box": [
+   130,
+   130
+  ]
  },
  {
   "id": "place-22",
@@ -690,7 +994,11 @@
   "section": "\"How it’s made\" — the makeshift display rig, four steps",
   "photo": "Step 04: wares set out",
   "note": "Planned as short loops; still photos work for now",
-  "name": "Step 4"
+  "name": "Step 4",
+  "box": [
+   130,
+   130
+  ]
  },
  {
   "id": "place-23",
@@ -699,7 +1007,11 @@
   "section": "\"How it’s made\"",
   "photo": "Exploded drawing of the display rig",
   "note": "",
-  "name": "Exploded drawing"
+  "name": "Exploded drawing",
+  "box": [
+   465,
+   220
+  ]
  },
  {
   "id": "place-24",
@@ -708,7 +1020,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 01: Six streets in one",
   "note": "",
-  "name": "Insight 1"
+  "name": "Insight 1",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-25",
@@ -717,7 +1033,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 02: Parking has taken the residential frontage",
   "note": "",
-  "name": "Insight 2"
+  "name": "Insight 2",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-26",
@@ -726,7 +1046,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 03: Display and parking fight for one edge",
   "note": "",
-  "name": "Insight 3"
+  "name": "Insight 3",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-27",
@@ -735,7 +1059,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 04: Goodwill is infrastructure",
   "note": "",
-  "name": "Insight 4"
+  "name": "Insight 4",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-28",
@@ -744,7 +1072,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 05: Services run on office hours",
   "note": "",
-  "name": "Insight 5"
+  "name": "Insight 5",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-29",
@@ -753,7 +1085,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 06: Two populations",
   "note": "",
-  "name": "Insight 6"
+  "name": "Insight 6",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-30",
@@ -762,7 +1098,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 07: Heritage at body scale",
   "note": "",
-  "name": "Insight 7"
+  "name": "Insight 7",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-31",
@@ -771,7 +1111,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 08: Affordability is identity",
   "note": "",
-  "name": "Insight 8"
+  "name": "Insight 8",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-32",
@@ -780,7 +1124,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 09: Evenings peak in A and C",
   "note": "",
-  "name": "Insight 9"
+  "name": "Insight 9",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-33",
@@ -789,7 +1137,11 @@
   "section": "\"Ten insights\" — one small image per insight",
   "photo": "Insight 10: The street can be shared",
   "note": "",
-  "name": "Insight 10"
+  "name": "Insight 10",
+  "box": [
+   88,
+   88
+  ]
  },
  {
   "id": "place-34",
@@ -798,7 +1150,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Traditional markets from around the world",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Traditional markets"
+  "name": "Traditional markets",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-35",
@@ -807,7 +1163,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Commercial streets from around the world",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Commercial streets"
+  "name": "Commercial streets",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-36",
@@ -816,7 +1176,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Special markets from around the world",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Special markets"
+  "name": "Special markets",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-37",
@@ -825,7 +1189,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Street art",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Street art"
+  "name": "Street art",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-38",
@@ -834,7 +1202,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Bengaluru and design",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Bengaluru and design"
+  "name": "Bengaluru and design",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-39",
@@ -843,7 +1215,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Urban revitalisation",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Urban revitalisation"
+  "name": "Urban revitalisation",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-40",
@@ -852,7 +1228,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Untold stories",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Untold stories"
+  "name": "Untold stories",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-41",
@@ -861,7 +1241,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Smart technology",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Smart technology"
+  "name": "Smart technology",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "place-42",
@@ -870,7 +1254,11 @@
   "section": "\"Inspirations\" — one image per category",
   "photo": "Community engagement",
   "note": "One photo or a collage of the five examples listed under it",
-  "name": "Community engagement"
+  "name": "Community engagement",
+  "box": [
+   307,
+   150
+  ]
  },
  {
   "id": "proposal-01",
@@ -879,7 +1267,11 @@
   "section": "\"Design Vision\" — full width",
   "photo": "Vision visual: Veerapillai Street as a Designpete",
   "note": "",
-  "name": "Vision visual"
+  "name": "Vision visual",
+  "box": [
+   1360,
+   520
+  ]
  },
  {
   "id": "people-01",
@@ -888,7 +1280,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Abhijit Bansod",
   "note": "",
-  "name": "Abhijit Bansod"
+  "name": "Abhijit Bansod",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-02",
@@ -897,7 +1293,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Manu Neelakandhan",
   "note": "",
-  "name": "Manu Neelakandhan"
+  "name": "Manu Neelakandhan",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-03",
@@ -906,7 +1306,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Tulip Sinha",
   "note": "",
-  "name": "Tulip Sinha"
+  "name": "Tulip Sinha",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-04",
@@ -915,7 +1319,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Snigdha Rao",
   "note": "",
-  "name": "Snigdha Rao"
+  "name": "Snigdha Rao",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-05",
@@ -924,7 +1332,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Shriya Dinesh",
   "note": "",
-  "name": "Shriya Dinesh"
+  "name": "Shriya Dinesh",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-06",
@@ -933,7 +1345,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Muhammed Shariq",
   "note": "",
-  "name": "Muhammed Shariq"
+  "name": "Muhammed Shariq",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-07",
@@ -942,7 +1358,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Tanay Raje",
   "note": "",
-  "name": "Tanay Raje"
+  "name": "Tanay Raje",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-08",
@@ -951,7 +1371,11 @@
   "section": "\"Designpete Vision Team\" — portraits",
   "photo": "Portrait: Priya Jaiswal",
   "note": "",
-  "name": "Priya Jaiswal"
+  "name": "Priya Jaiswal",
+  "box": [
+   265,
+   240
+  ]
  },
  {
   "id": "people-09",
@@ -960,7 +1384,11 @@
   "section": "\"Designpete Vision Team\" — below the portraits",
   "photo": "Team photo",
   "note": "",
-  "name": "Team photo"
+  "name": "Team photo",
+  "box": [
+   733,
+   300
+  ]
  },
  {
   "id": "people-10",
@@ -969,7 +1397,11 @@
   "section": "\"Designpete Vision Team\" — below the portraits",
   "photo": "Behind the scenes",
   "note": "",
-  "name": "Behind the scenes"
+  "name": "Behind the scenes",
+  "box": [
+   367,
+   300
+  ]
  },
  {
   "id": "people-11",
@@ -979,7 +1411,11 @@
   "photo": "Logo: GBA (Greater Bengaluru Authority)",
   "note": "Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",
   "fit": "contain",
-  "name": "GBA (Greater Bengaluru Authority)"
+  "name": "GBA (Greater Bengaluru Authority)",
+  "box": [
+   171,
+   90
+  ]
  },
  {
   "id": "people-12",
@@ -989,7 +1425,11 @@
   "photo": "Logo: WDP BLR (World Design Protopolis, Bengaluru Secretariat)",
   "note": "Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",
   "fit": "contain",
-  "name": "WDP BLR (World Design Protopolis, Bengaluru Secretariat)"
+  "name": "WDP BLR (World Design Protopolis, Bengaluru Secretariat)",
+  "box": [
+   171,
+   90
+  ]
  },
  {
   "id": "people-13",
@@ -999,7 +1439,11 @@
   "photo": "Logo: ADI (Association of Designers of India, Bengaluru)",
   "note": "Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",
   "fit": "contain",
-  "name": "ADI (Association of Designers of India, Bengaluru)"
+  "name": "ADI (Association of Designers of India, Bengaluru)",
+  "box": [
+   171,
+   90
+  ]
  },
  {
   "id": "people-14",
@@ -1009,7 +1453,11 @@
   "photo": "Logo: WDO (World Design Organization)",
   "note": "Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",
   "fit": "contain",
-  "name": "WDO (World Design Organization)"
+  "name": "WDO (World Design Organization)",
+  "box": [
+   171,
+   90
+  ]
  },
  {
   "id": "people-15",
@@ -1019,7 +1467,11 @@
   "photo": "Logo: Srishti Manipal Institute (MAHE)",
   "note": "Shown whole, not cropped. PNG or SVG-exported PNG with transparent background",
   "fit": "contain",
-  "name": "Srishti Manipal Institute (MAHE)"
+  "name": "Srishti Manipal Institute (MAHE)",
+  "box": [
+   171,
+   90
+  ]
  },
  {
   "id": "people-16",
@@ -1028,7 +1480,11 @@
   "section": "\"How the work was made\"",
   "photo": "Street walks",
   "note": "",
-  "name": "Street walks"
+  "name": "Street walks",
+  "box": [
+   552,
+   456
+  ]
  },
  {
   "id": "people-17",
@@ -1037,7 +1493,11 @@
   "section": "\"How the work was made\"",
   "photo": "Shopkeeper interviews",
   "note": "",
-  "name": "Shopkeeper interviews"
+  "name": "Shopkeeper interviews",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "people-18",
@@ -1046,7 +1506,11 @@
   "section": "\"How the work was made\"",
   "photo": "Mapping sessions",
   "note": "",
-  "name": "Mapping sessions"
+  "name": "Mapping sessions",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "people-19",
@@ -1055,7 +1519,11 @@
   "section": "\"How the work was made\"",
   "photo": "Workshops",
   "note": "",
-  "name": "Workshops"
+  "name": "Workshops",
+  "box": [
+   552,
+   220
+  ]
  },
  {
   "id": "people-20",
@@ -1064,7 +1532,11 @@
   "section": "\"How the work was made\"",
   "photo": "Team reviews",
   "note": "",
-  "name": "Team reviews"
+  "name": "Team reviews",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "people-21",
@@ -1073,7 +1545,11 @@
   "section": "\"How the work was made\"",
   "photo": "Stakeholder workshop",
   "note": "",
-  "name": "Stakeholder workshop"
+  "name": "Stakeholder workshop",
+  "box": [
+   268,
+   220
+  ]
  },
  {
   "id": "people-22",
@@ -1082,7 +1558,11 @@
   "section": "\"Exhibitions\"",
   "photo": "Exhibition 01 photo",
   "note": "",
-  "name": "Exhibition photo 1"
+  "name": "Exhibition photo 1",
+  "box": [
+   357,
+   240
+  ]
  },
  {
   "id": "people-23",
@@ -1091,7 +1571,11 @@
   "section": "\"Exhibitions\"",
   "photo": "Exhibition 02 photo",
   "note": "",
-  "name": "Exhibition photo 2"
+  "name": "Exhibition photo 2",
+  "box": [
+   357,
+   240
+  ]
  },
  {
   "id": "people-24",
@@ -1100,7 +1584,11 @@
   "section": "\"Exhibitions\"",
   "photo": "Exhibition 03 photo",
   "note": "",
-  "name": "Exhibition photo 3"
+  "name": "Exhibition photo 3",
+  "box": [
+   357,
+   240
+  ]
  },
  {
   "id": "people-25",
@@ -1109,7 +1597,11 @@
   "section": "\"In the news and on stage\"",
   "photo": "Featured: WDO blog post image",
   "note": "",
-  "name": "WDO Blog 1"
+  "name": "WDO Blog 1",
+  "box": [
+   606,
+   420
+  ]
  },
  {
   "id": "people-26",
@@ -1118,7 +1610,11 @@
   "section": "\"In the news and on stage\"",
   "photo": "02 Talk",
   "note": "",
-  "name": "WDO Blog 2"
+  "name": "WDO Blog 2",
+  "box": [
+   262,
+   200
+  ]
  },
  {
   "id": "people-27",
@@ -1127,7 +1623,11 @@
   "section": "\"In the news and on stage\"",
   "photo": "03 Article",
   "note": "",
-  "name": "WDO Blog 3"
+  "name": "WDO Blog 3",
+  "box": [
+   262,
+   200
+  ]
  },
  {
   "id": "people-28",
@@ -1136,7 +1636,11 @@
   "section": "\"In the news and on stage\"",
   "photo": "04 Podcast",
   "note": "",
-  "name": "WDO Blog 4"
+  "name": "WDO Blog 4",
+  "box": [
+   262,
+   200
+  ]
  },
  {
   "id": "people-29",
@@ -1145,7 +1649,11 @@
   "section": "\"In the news and on stage\"",
   "photo": "05 Panel",
   "note": "",
-  "name": "WDO Blog 5"
+  "name": "WDO Blog 5",
+  "box": [
+   262,
+   200
+  ]
  },
  {
   "id": "brief-01",
@@ -1154,7 +1662,11 @@
   "section": "Top of the page (full width)",
   "photo": "Concept render: what the street looks like with this project",
   "note": "The brief page is a template, currently filled in for L2 Street Pergola",
-  "name": "Concept render"
+  "name": "Concept render",
+  "box": [
+   1360,
+   520
+  ]
  },
  {
   "id": "brief-02",
@@ -1163,7 +1675,11 @@
   "section": "\"Overview\" — three small images",
   "photo": "Photo of the site",
   "note": "",
-  "name": "Site photo"
+  "name": "Site photo",
+  "box": [
+   223,
+   160
+  ]
  },
  {
   "id": "brief-03",
@@ -1172,7 +1688,11 @@
   "section": "\"Overview\" — three small images",
   "photo": "Map of the site",
   "note": "",
-  "name": "Site Map"
+  "name": "Site Map",
+  "box": [
+   223,
+   160
+  ]
  },
  {
   "id": "brief-04",
@@ -1181,7 +1701,11 @@
   "section": "\"Overview\" — three small images",
   "photo": "Quote card or photo of the person quoted",
   "note": "",
-  "name": "Quote"
+  "name": "Quote",
+  "box": [
+   223,
+   160
+  ]
  },
  {
   "id": "brief-05",
@@ -1190,6 +1714,10 @@
   "section": "\"Brief\"",
   "photo": "Annotated plan or section drawing",
   "note": "",
-  "name": "Section Drawing"
+  "name": "Section Drawing",
+  "box": [
+   709,
+   420
+  ]
  }
 ]

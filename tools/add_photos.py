@@ -1,10 +1,13 @@
 """Add photos to the site.
 
-Usage:  python3 tools/add_photos.py /path/to/photo-folder
+Usage:  python3 tools/add_photos.py /path/to/photo-folder [--focus "Name=x,y" ...]
 
 Every file in the folder whose name matches a photo's name in photos.json
 (for example "Evening crowd.jpg") or its slot (home-03.jpg) is resized and
-saved as img/<slot>.webp. Case, commas, colons, dashes and underscores don't matter,
+saved as img/<slot>.webp, cropped to the shape of its box on the page
+(photos.json "box", desktop size) so the box never changes size. The crop is
+centred; --focus "Evening crowd=0.5,0.3" moves its centre (0-1 across, 0-1 down).
+Logos are not cropped. Case, commas, colons, dashes and underscores don't matter,
 so "Map - Bengaluru city.jpg" matches "Map: Bengaluru city".
 Files with other names are skipped and listed. Re-running replaces
 existing photos. Then run `python3 build.py` and commit img/ and index.html.
@@ -34,6 +37,20 @@ for c in CATALOG.values():
 MAX_SIDE = 2000      # long side in px; plenty for full-width at 2x on most screens
 LOGO_SIDE = 800
 
+FOCUS = {}
+
+def crop_to_box(im, box, focus):
+    """Largest crop of im with the box's aspect ratio, centred on focus."""
+    want = box[0] / box[1]
+    w, h = im.size
+    if w / h > want:
+        cw, ch = round(h * want), h
+    else:
+        cw, ch = w, round(w / want)
+    x = min(max(round(focus[0] * w - cw / 2), 0), w - cw)
+    y = min(max(round(focus[1] * h - ch / 2), 0), h - ch)
+    return im.crop((x, y, x + cw, y + ch))
+
 def main(folder):
     os.makedirs(OUT, exist_ok=True)
     done, skipped, failed, seen = [], [], [], {}
@@ -51,6 +68,8 @@ def main(folder):
         try:
             im = ImageOps.exif_transpose(Image.open(os.path.join(folder, fn)))
             logo = CATALOG[stem].get('fit') == 'contain'
+            if not logo:
+                im = crop_to_box(im, CATALOG[stem]['box'], FOCUS.get(stem, (0.5, 0.5)))
             im.thumbnail((LOGO_SIDE,) * 2 if logo else (MAX_SIDE,) * 2, Image.LANCZOS)
             if im.mode not in ('RGB', 'RGBA'):
                 im = im.convert('RGBA' if 'A' in im.getbands() or logo else 'RGB')
@@ -69,6 +88,18 @@ def main(folder):
     print(f'Slots filled: {len(have & set(CATALOG))} of {len(CATALOG)}')
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if not args:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    folder, rest = args[0], args[1:]
+    while rest:
+        flag, val = rest[0], rest[1] if len(rest) > 1 else ''
+        if flag != '--focus' or '=' not in val:
+            sys.exit(__doc__)
+        name, xy = val.rsplit('=', 1)
+        slot = LOOKUP.get(norm(name))
+        if not slot:
+            sys.exit('No slot named ' + name)
+        FOCUS[slot] = tuple(float(v) for v in xy.split(','))
+        rest = rest[2:]
+    main(folder)

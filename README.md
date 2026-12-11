@@ -20,7 +20,7 @@ Live: https://designpetewebsite.vercel.app/ (Vercel auto-deploys every push to `
 - Each slot also has a friendlier file name (`name` in photos.json, "File name" in photos.csv), which
   the grey boxes show. A photo can be named either way: `Evening crowd.jpg` or `home-03.jpg`.
   Case, commas, colons, dashes and underscores are ignored when matching.
-- To add photos: put them in one folder (any of jpg/png/webp/heic), then run `python3 tools/add_photos.py <folder>` (needs Pillow). It resizes them to WebP in `img/`.
+- To add photos: put them in one folder (any of jpg/png/webp/heic), then run `python3 tools/add_photos.py <folder>` (needs Pillow). It crops each to its box's shape (photos.json `box`, desktop size; `--focus "Name=x,y"` moves the crop), resizes, and saves WebP in `img/`. Logos are not cropped.
   Then `python3 build.py`, and commit `img/` and `index.html`. Files that don't match a slot are skipped and listed.
 - Slots inside repeating lists (research tabs, voices, objects, rig steps, insights, team, partners) get their
   name from an `img` field in the page's script data, not from the HTML.
