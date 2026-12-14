@@ -109,7 +109,8 @@ root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=D
  st.backgroundColor='transparent';st.backgroundImage='url("'+src+'")';st.backgroundSize='contain';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';st.backgroundOrigin='content-box';st.padding='4px';st.color='transparent';st.borderColor='transparent';
  el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');});}
 const COLS=['#EFC7BB','#EAC84E','#30C8F4'];
-let DB=null,CDATA=null,CERR=false;
+const SB='https://cfktbnoftxvbpnmruutn.supabase.co/rest/v1/comments',SBK='sb_publishable_2-x3CvW5c5uvFsqSBmuLQQ_rfS9L97L';
+let CDATA=null,CERR=false;
 function paintComments(page){const root=document.getElementById('p-'+page);const sec=root&&root.querySelector('#comments');if(!sec)return;
  const list=sec.querySelector('[data-clist]');const cnt=sec.querySelector('[data-ccount]');if(!list)return;
  list.replaceChildren();
@@ -132,19 +133,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-cpos
  const sec=b.closest('#comments');const page=b.closest('.page').dataset.page;
  const name=(sec.querySelector('[data-cname]').value||'').trim().slice(0,60);const text=(sec.querySelector('[data-ctext]').value||'').trim().slice(0,1200);
  if(!text){setMsg(sec,'Write a comment first.');return;}
- if(!DB){setMsg(sec,'Posting is not available right now. Sign in to Claude to post.');return;}
  b.disabled=true;b.style.opacity='.6';setMsg(sec,'Posting…');
- try{const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  await DB.doc('comments/'+id).set({page,name,text,at:Date.now()});
-  sec.querySelector('[data-ctext]').value='';setMsg(sec,'Thanks, your comment is up.');}
- catch(err){setMsg(sec,'Your comment could not be posted. You may not have permission to post on this page.');}
+ try{const r=await fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page,name,body:text})});
+  if(!r.ok)throw new Error(r.status);
+  sec.querySelector('[data-ctext]').value='';setMsg(sec,'Thanks, your comment is up.');await loadComments();}
+ catch(err){setMsg(sec,'Your comment could not be posted. Please try again in a moment.');}
  b.disabled=false;b.style.opacity='';});
-(async()=>{let t=setTimeout(()=>{if(!CDATA){CERR=true;paintAll();}},10000);
- try{const cl=window.claude;DB=cl&&cl.use?await cl.use('db'):null;}catch(e){DB=null;}
- if(!DB){clearTimeout(t);CERR=true;paintAll();return;}
- try{DB.collection('comments').onSnapshot(snap=>{clearTimeout(t);CERR=false;CDATA=snap.docs.map(d=>{const v=d.data()||{};return {page:String(v.page||''),name:String(v.name||''),text:String(v.text||''),at:Number(v.at)||0};});paintAll();},err=>{clearTimeout(t);if(!CDATA){CERR=true;paintAll();}});}
- catch(e){clearTimeout(t);CERR=true;paintAll();}
-})();
+async function loadComments(){try{const r=await fetch(SB+'?select=page,name,body,created_at&order=created_at.desc&limit=1000',{headers:{apikey:SBK}});
+ if(!r.ok)throw new Error(r.status);const rows=await r.json();CERR=false;
+ CDATA=rows.map(v=>({page:String(v.page||''),name:String(v.name||''),text:String(v.body||''),at:Date.parse(v.created_at)||0}));}
+ catch(e){if(!CDATA)CERR=true;}paintAll();}
+loadComments();setInterval(()=>{if(!document.hidden)loadComments();},30000);
 const HOLE=/\{\{\s*([\w.$]+)\s*\}\}/g;
 function look(ctx,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;let c=ctx;for(const k of p.split('.')){if(c==null)return '';c=c[k];}return c==null?'':c;}
 function sub(str,ctx){return str.replace(HOLE,(m,p)=>{const v=look(ctx,p);return (typeof v==='object'||typeof v==='function')?'':String(v);});}
