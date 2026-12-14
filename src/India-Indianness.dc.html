@@ -100,10 +100,10 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 class Component extends DCLogic {
 renderVals() {
 const S = [
-{ name: 'Lemon and chilli charm', text: 'Hung at doorways to ward off the evil eye. It is changed every Saturday, so a fresh one tells you the shop is cared for.', x: 18, y: 24, bg: '#EFC7BB' },
-{ name: 'Colour-coded tarps', text: 'Blue for the regulars, yellow for the seasonal sellers. [Field note to confirm local meaning]', x: 46, y: 18, bg: '#EAC84E' },
-{ name: 'Hand gestures while bargaining', text: 'A tilt of the head, fingers counting under a cloth: price talk that never needs to be said out loud.', x: 64, y: 60, bg: '#30C8F4' },
-{ name: 'Lettering on the price board', text: 'Hand-painted letters in more than one script, written for the people who actually shop here.', x: 30, y: 70, bg: '#EFC7BB' }
+{ name: 'Lemon and chilli charm', text: 'Hung at doorways to ward off the evil eye. It is changed every Saturday, so a fresh one tells you the shop is cared for.', x: 14.7, y: 18.4, bg: '#EFC7BB' },
+{ name: 'Colour-coded tarps', text: 'Blue for the regulars, yellow for the seasonal sellers. [Field note to confirm local meaning]', x: 62.6, y: 12, bg: '#EAC84E' },
+{ name: 'Hand gestures while bargaining', text: 'A tilt of the head, fingers counting under a cloth: price talk that never needs to be said out loud.', x: 54.7, y: 54.3, bg: '#30C8F4' },
+{ name: 'Lettering on the price board', text: 'Hand-painted letters in more than one script, written for the people who actually shop here.', x: 18.3, y: 65.4, bg: '#EFC7BB' }
 ];
 const h = (this.state && this.state.h) || 0;
 const spots = S.map((p, i) => ({ name: p.name, n: String(i + 1).padStart(2, '0'), on: i === h ? 'true' : 'false', pick: () => this.setState({ h: i }),
