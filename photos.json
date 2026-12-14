@@ -614,13 +614,156 @@
   "id": "cities-03",
   "page": "Cities & Urban Life",
   "url": "#cities-urban-life",
-  "section": "\"Consuming a Place\"",
-  "photo": "Streets and squares as experiences",
+  "section": "02 \"How we found our way\" card",
+  "photo": "Asking a shopkeeper for directions",
   "note": "",
-  "name": "Streets and squares",
+  "name": "Asking for directions",
   "box": [
-   437,
-   280
+   480,
+   300
+  ]
+ },
+ {
+  "id": "cities-04",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "02 \"How we find it now\" card",
+  "photo": "A phone map held up at a junction, street blurred behind",
+  "note": "",
+  "name": "Phone map at a junction",
+  "box": [
+   480,
+   300
+  ]
+ },
+ {
+  "id": "cities-05",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "02 \"Through creators\"",
+  "photo": "A creator filming in a market lane",
+  "note": "",
+  "name": "Creator filming",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-06",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "02 \"To the gate\"",
+  "photo": "A courier waiting at a gate",
+  "note": "",
+  "name": "Courier at a gate",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-07",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "02 \"Between stops\"",
+  "photo": "Metro platform, heads down",
+  "note": "",
+  "name": "Metro platform",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-08",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "03 \"Sit.\"",
+  "photo": "Marine Drive: people on the sea wall at dusk",
+  "note": "",
+  "name": "Marine Drive",
+  "box": [
+   262,
+   328
+  ]
+ },
+ {
+  "id": "cities-09",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "03 \"Wander.\"",
+  "photo": "Bandra lanes: someone wandering past street art",
+  "note": "",
+  "name": "Bandra lanes",
+  "box": [
+   262,
+   328
+  ]
+ },
+ {
+  "id": "cities-10",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "03 \"Linger.\"",
+  "photo": "Fort Kochi: visitors lingering by the fishing nets",
+  "note": "",
+  "name": "Fort Kochi",
+  "box": [
+   262,
+   328
+  ]
+ },
+ {
+  "id": "cities-11",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "04 \"Lalbagh\"",
+  "photo": "Lalbagh with people in it, not only the glass house",
+  "note": "",
+  "name": "Lalbagh",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-12",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "04 \"The lakes\"",
+  "photo": "A Bengaluru lake edge at dusk",
+  "note": "",
+  "name": "Lake at dusk",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-13",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "04 \"The markets\"",
+  "photo": "Chickpet: a market lane, crowds and colour",
+  "note": "",
+  "name": "Chickpet market lane",
+  "box": [
+   352,
+   264
+  ]
+ },
+ {
+  "id": "cities-14",
+  "page": "Cities & Urban Life",
+  "url": "#cities-urban-life",
+  "section": "04 \"Looking up, on purpose\"",
+  "photo": "A trip with no phone: paper map, film camera, asking the way",
+  "note": "",
+  "name": "Trip with no phone",
+  "box": [
+   592,
+   370
   ]
  },
  {
