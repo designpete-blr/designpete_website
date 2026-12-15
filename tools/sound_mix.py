@@ -3,7 +3,7 @@ Usage: python3 tools/sound_mix.py mix.json   (mix.json = get_values of 'Sound mi
 Columns: Time of day | Sound | volume % in A B C D E F. One row per sound per time; empty or 0 = silent in that part."""
 import json, re, sys
 FILES = {'Vendor calls': 'vendor', 'Hammering': 'hammering', 'Traffic': 'traffic', 'Temple bells': 'bells', 'Brooms': 'brooms',
-         'Carts': 'carts', 'Shutters': 'shutters', 'Markets': 'markets', 'Crowd': 'crowd', 'Music from shops': 'music', 'Horns': 'horns'}
+         'Carts': 'carts', 'Shutters': 'shutters', 'Markets': 'markets', 'Crowd': 'crowd', 'Music from shops': 'music', 'Horns': 'horns', 'Darshini': 'darshini'}
 TIMES = ['Dawn', 'Morning', 'Afternoon', 'Evening', 'Night']
 rows = json.load(open(sys.argv[1]))
 if isinstance(rows, dict): rows = rows.get('values', [])
