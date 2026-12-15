@@ -727,19 +727,19 @@ const TIMES = [
 { clock: '11 pm', name: 'Night', what: 'Trade closes, the street goes quiet', pave: 'Empty, parked cars remain', sound: 'Shutters coming down', k: [1.0,0.71,0.43,0.29,0.29,0.14] }
 ];
 const ZONES = [
-{ id: 'A', label: '[Trade mix]', note: 'Densest display on the street; one of the two evening peaks' },
-{ id: 'B', label: '[Trade mix]', note: '[What this stretch is known for]' },
-{ id: 'C', label: '[Trade mix]', note: 'The second evening peak' },
-{ id: 'D', label: '[Trade mix]', note: 'Parking takes most of the frontage; homes start here' },
-{ id: 'E', label: '[Trade mix]', note: 'Mostly residential; parking along most of the length' },
-{ id: 'F', label: '[Trade mix]', note: '[What this stretch is known for]' }
+{ id: 'A', label: 'Footwear', note: 'The bazaar. Display takes the footpath; busiest in the evening' },
+{ id: 'B', label: 'Food, tailoring, clothing', note: 'The one open space, mostly used for parking' },
+{ id: 'C', label: 'Retail, eateries', note: 'The second evening peak, around food and footwear' },
+{ id: 'D', label: 'Food, homes', note: 'Homes start here; parking takes most of the frontage' },
+{ id: 'E', label: 'Offices, hostels', note: 'Mostly residential; junctions where people wait and meet' },
+{ id: 'F', label: 'Condiments, services', note: 'A service route; a temple and some older buildings' }
 ];
 const ti = (this.state && this.state.t != null) ? this.state.t : 3;
 const zi = (this.state && this.state.z != null) ? this.state.z : 0;
 const T = TIMES[ti], Z = { ...ZONES[zi] };
 const LAYERS = ['How busy', 'Trades', 'Who is there'];
 const ly = (this.state && this.state.ly) || 0;
-const TRADE = [['Jewellers','#EAC84E'],['Tailors','#EFC7BB'],['Jewellers + workshops','#EAC84E'],['Wholesalers','#30C8F4'],['Homes','#FFFCF3'],['[Mixed]','#EFC7BB']];
+const TRADE = [['Footwear','#EAC84E'],['Food, tailoring, clothing','#EFC7BB'],['Retail, eateries','#30C8F4'],['Food, homes','#FFFCF3'],['Offices, hostels','#EFC7BB'],['Condiments, services','#EAC84E']];
 const WOMEN = [0.4,0.35,0.2,0.2,0.15,0.05];
 const layers = LAYERS.map((n, i) => ({ name: n, on: i === ly ? 'true' : 'false', pick: () => this.setState({ ly: i }), style: 'border:0;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:' + (i === ly ? '#1E1E1E' : 'transparent') + ';color:' + (i === ly ? '#FFFCF3' : '#1E1E1E') }));
 const TRACKS = [['Vendor calls',0.9],['Hammering',0.6],['Traffic',0.8],['Temple bells',0.4]];
