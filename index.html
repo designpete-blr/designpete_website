@@ -740,7 +740,7 @@ const T = TIMES[ti], Z = { ...ZONES[zi] };
 const LAYERS = ['How busy', 'Trades', 'Who is there'];
 const ly = (this.state && this.state.ly) || 0;
 const TRADE = [['Jewellers','#EAC84E'],['Tailors','#EFC7BB'],['Jewellers + workshops','#EAC84E'],['Wholesalers','#30C8F4'],['Homes','#FFFCF3'],['[Mixed]','#EFC7BB']];
-const WOMEN = [0.42,0.35,0.48,0.3,0.55,0.38];
+const WOMEN = [0.4,0.35,0.2,0.2,0.15,0.05];
 const layers = LAYERS.map((n, i) => ({ name: n, on: i === ly ? 'true' : 'false', pick: () => this.setState({ ly: i }), style: 'border:0;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:' + (i === ly ? '#1E1E1E' : 'transparent') + ';color:' + (i === ly ? '#FFFCF3' : '#1E1E1E') }));
 const TRACKS = [['Vendor calls',0.9],['Hammering',0.6],['Traffic',0.8],['Temple bells',0.4]];
 const ton = (this.state && this.state.tracks) || [true, true, true, false];
