@@ -742,10 +742,21 @@ const ly = (this.state && this.state.ly) || 0;
 const TRADE = [['Footwear','#EAC84E'],['Eateries, chai stalls, tailors, clothing','#EFC7BB'],['Retail, eateries','#30C8F4'],['Food, homes, tailoring','#FFFCF3'],['Offices, hostels','#EFC7BB'],['Condiments, sanitaryware, delivery hub','#EAC84E']];
 const WOMEN = [0.45,0.35,0.2,0.25,0.15,0.25];
 const layers = LAYERS.map((n, i) => ({ name: n, on: i === ly ? 'true' : 'false', pick: () => this.setState({ ly: i }), style: 'border:0;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:' + (i === ly ? '#1E1E1E' : 'transparent') + ';color:' + (i === ly ? '#FFFCF3' : '#1E1E1E') }));
-const SND = { 'Brooms': ['brooms', [0,1,2,3,4,5], 0.8], 'Carts': ['carts', [0,1,2,3,4,5], 1], 'Temple bells': ['bells', [3,4,5], 0.7], 'Shutters': ['shutters', [0,1,2,3,4,5], 0.8], 'Markets': ['markets', [0], 1], 'Hammering': ['hammering', [2,3], 0.7], 'Traffic': ['traffic', [4,5], 0.8], 'Crowd': ['crowd', [0,2], 1], 'Music from shops': ['music', [0,2], 0.6], 'Horns': ['horns', [4,5], 0.5], 'Vendor calls': ['vendor', [0,1], 0.9] };
-const TSND = [['Brooms','Carts','Temple bells'], ['Shutters','Markets','Hammering'], ['Markets','Vendor calls','Traffic','Hammering'], ['Crowd','Vendor calls','Music from shops','Horns'], ['Shutters']];
+const MIX = [
+{ n: "Vendor calls", f: 'vendor', t: [2, 3], p: [0, 1], v: 0.9 },
+{ n: "Hammering", f: 'hammering', t: [1, 2], p: [2, 3], v: 0.7 },
+{ n: "Traffic", f: 'traffic', t: [2], p: [4, 5], v: 0.8 },
+{ n: "Temple bells", f: 'bells', t: [0], p: [3, 4, 5], v: 0.7 },
+{ n: "Brooms", f: 'brooms', t: [0], p: [0, 1, 2, 3, 4, 5], v: 0.8 },
+{ n: "Carts", f: 'carts', t: [0], p: [0, 1, 2, 3, 4, 5], v: 1.0 },
+{ n: "Shutters", f: 'shutters', t: [1, 4], p: [0, 1, 2, 3, 4, 5], v: 0.8 },
+{ n: "Markets", f: 'markets', t: [1, 2], p: [0], v: 1.0 },
+{ n: "Crowd", f: 'crowd', t: [3], p: [0, 2], v: 1.0 },
+{ n: "Music from shops", f: 'music', t: [3], p: [0, 2], v: 0.6 },
+{ n: "Horns", f: 'horns', t: [3], p: [4, 5], v: 0.5 }
+];
 const off = (this.state && this.state.off) || {};
-const mix = TSND[ti].map(n => { const d = SND[n]; const near = d[1].indexOf(zi) >= 0; return { name: n, src: 'audio/' + d[0] + '.mp3', on: !off[n], vol: d[2] * (near ? 1 : 0.3) * (0.35 + 0.65 * T.k[zi]) }; });
+const mix = MIX.filter(m => m.t.indexOf(ti) >= 0 && m.p.indexOf(zi) >= 0).map(m => ({ name: m.n, src: 'audio/' + m.f + '.mp3', on: !off[m.n], vol: m.v }));
 const tracks = mix.map((t, i) => ({ name: t.name, on: t.on ? 'true' : 'false', state: t.on ? 'On' : 'Off', aria: (t.on ? 'Mute ' : 'Play ') + t.name,
  flip: () => { const n = { ...off }; n[t.name] = t.on; this.setState({ off: n }); },
  style: 'border:1px solid #1E1E1E;padding:6px 0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:' + (t.on ? '#1E1E1E' : 'transparent') + ';color:' + (t.on ? '#FFFCF3' : '#1E1E1E'),
