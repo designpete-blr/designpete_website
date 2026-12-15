@@ -45,7 +45,7 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 .mnav-p{position:absolute;left:0;right:0;top:100%;background:#FFFCF3;border-bottom:1px solid #D9D9D4;box-shadow:0 18px 40px rgba(30,30,30,.08);z-index:40;max-height:80vh;overflow:auto}
 .mnav-p .mcol{padding:20px;border-top:1px solid #D9D9D4}
 .mnav-p a{display:block;padding:10px 0;text-decoration:none}
-@media(max-width:760px){.zrow{flex-wrap:wrap}.zrow>button{flex:1 1 30%!important;min-width:0}header nav[aria-label="Main"]{display:none!important}.mnav{display:block}.g,[style*="grid-template-columns"]:not([data-keep]){grid-template-columns:minmax(0,1fr)!important}[style*="; width:"],[style^="width:"]{width:auto!important}h1{word-break:break-word}}
+@media(max-width:760px){header nav[aria-label="Main"]{display:none!important}.mnav{display:block}.g,[style*="grid-template-columns"]:not([data-keep]){grid-template-columns:minmax(0,1fr)!important}[style*="; width:"],[style^="width:"]{width:auto!important}h1{word-break:break-word}}
 @media(max-width:600px){[style*="font-size:184px"]{font-size:64px!important}[style*="font-size:88px"],[style*="font-size:80px"]{font-size:48px!important}[style*="font-size:72px"],[style*="font-size: 72px"]{font-size:44px!important}[style*="font-size:64px"],[style*="font-size: 64px"]{font-size:40px!important}[style*="font-size:56px"]{font-size:38px!important}[style*="font-size:52px"],[style*="font-size:48px"]{font-size:34px!important}[style*="font-size:44px"],[style*="font-size:40px"],[style*="font-size: 40px"]{font-size:30px!important}}
 </style>
 </helmet>
@@ -87,10 +87,15 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 <div aria-hidden="true" style="position:absolute;left:10%;right:10%;top:15px;height:2px;background:#D9D9D4"></div>
 <sc-for list="{{times}}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;color:#1E1E1E;padding:0"><span style="{{t.dot}}"></span><span style="font-size:13px;font-weight:700">{{t.clock}}</span><span style="font-size:13px;color:#5C5C5C;margin-top:-6px">{{t.name}}</span></button></sc-for>
 </div>
-<div class="zrow" style="margin-top:36px;display:flex;gap:6px">
-<sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" aria-label="{{z.aria}}" style="{{z.style}}"><span style="font-size:28px;font-weight:500">{{z.id}}</span><span style="font-size:12px;font-weight:600">{{z.label}}</span></button></sc-for>
-</div>
-<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:#5C5C5C"><span>0 m · Jumma Masjid St end</span><span>Street length 650 m</span><span>650 m · Kamaraj Rd end</span></div>
+<div style="margin-top:36px;overflow-x:auto"><div role="group" aria-label="Parts of Veerapillai Street" style="position:relative;min-width:760px;height:256px">
+<sc-for list="{{crosses}}" as="x" hint-placeholder-count="6"><div aria-hidden="true" style="{{x.strip}}"></div></sc-for>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:76px;height:132px;box-sizing:border-box;background:#EEEAE0;border-top:2px solid #C9C4B6;border-bottom:2px solid #C9C4B6"></div>
+<sc-for list="{{crosses}}" as="x" hint-placeholder-count="6"><div aria-hidden="true" style="{{x.patch}}"></div><span style="{{x.label}}">{{x.name}}</span></sc-for>
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" aria-label="{{z.aria}}" style="{{z.style}}"><span style="font-size:28px;font-weight:500">{{z.id}}</span><span style="font-size:12px;font-weight:600;line-height:1.25">{{z.label}}</span></button></sc-for>
+<div aria-hidden="true" style="position:absolute;right:0;top:70px;width:56px;height:144px;background:linear-gradient(to right,rgba(255,255,255,0),#FFFFFF)"></div>
+<span style="position:absolute;left:calc(3% + 20px);top:220px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#1E1E1E">Veerapillai Street →</span>
+</div></div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:12px;color:#5C5C5C"><span>0 m · Jumma Masjid St end</span><span>Street length 650 m · cross streets are indicative, not to scale</span><span>650 m · beyond Kamaraj Rd</span></div>
 <div class="g" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:36px;padding-top:32px;border-top:1px solid #D9D9D4">
 <div><div class="lb">Part {{zone.id}} · {{time.name}}, {{time.clock}}</div><h4 style="margin:10px 0 0;font-size:26px;font-weight:500">{{time.what}}</h4>
 <div style="margin-top:18px;border-top:1px solid #1E1E1E">
@@ -318,9 +323,19 @@ Z.trade = TRADE[zi][0];
 const busy = T.k[zi];
 const times = TIMES.map((t, i) => ({ ...t, on: i === ti ? 'true' : 'false', pick: () => this.setState({ t: i }),
  dot: 'width:' + (i === ti ? 30 : 18) + 'px;height:' + (i === ti ? 30 : 18) + 'px;margin:' + (i === ti ? 0 : 6) + 'px 0;border-radius:50%;background:' + (i === ti ? '#1E1E1E' : '#FFFFFF') + ';border:2px solid #1E1E1E;position:relative;z-index:1' }));
-const zones = ZONES.map((z, i) => ({ ...z, aria: 'Part ' + z.id, on: i === zi ? 'true' : 'false', pick: () => this.setState({ z: i }),
+const B = [3, 19.5, 36, 52.5, 69, 85.5];
+const CW = [26, 26, 26, 26, 26, 42];
+const CN = ['Jumma Masjid St', 'Lubbay Masjid St', 'Jewellers St', 'Narayan Pillai St', 'Laxmana Mudaliar St', 'Kamaraj Rd'];
+const dash = 'background-image:repeating-linear-gradient(to bottom,#B9B3A4 0 7px,transparent 7px 14px);background-size:2px 100%;background-position:center;background-repeat:no-repeat';
+const crosses = CN.map((n, i) => { const near = i === zi || i === zi + 1; const pos = 'left:calc(' + B[i] + '% - ' + (CW[i] / 2) + 'px);width:' + CW[i] + 'px;';
+ return { name: n,
+ strip: 'position:absolute;' + pos + 'top:26px;bottom:0;box-sizing:border-box;background-color:#EEEAE0;border-left:2px solid #C9C4B6;border-right:2px solid #C9C4B6;' + dash,
+ patch: 'position:absolute;' + pos + 'top:76px;height:132px;background:#EEEAE0',
+ label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (i === 0 ? 'left:0' : 'left:' + B[i] + '%;transform:translateX(-50%)') + ';font-weight:' + (near ? '700' : (i === 5 ? '600' : '400')) + ';color:' + (near ? '#1E1E1E' : '#5C5C5C') + (near ? ';text-decoration:underline;text-decoration-color:#EAC84E;text-decoration-thickness:3px;text-underline-offset:4px' : '') }; });
+const zones = ZONES.map((z, i) => { const a = B[i] + '% + ' + (CW[i] / 2 + 5) + 'px', b = i < 5 ? 'calc(' + B[i + 1] + '% - ' + (CW[i + 1] / 2 + 5) + 'px)' : 'calc(100% - 10px)';
+ return { ...z, aria: 'Part ' + z.id + ', ' + CN[i] + (i < 5 ? ' to ' + CN[i + 1] : ' and beyond'), on: i === zi ? 'true' : 'false', pick: () => this.setState({ z: i }),
  label: ly === 0 ? Math.round(T.k[i] * 100) + '% busy' : ly === 1 ? TRADE[i][0] : Math.round(WOMEN[i] * 100) + '% women',
- style: 'flex:1;height:132px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px;border:' + (i === zi ? '3px solid #1E1E1E' : '1px solid #D9D9D4') + ';background:' + (ly === 0 ? 'rgba(234,200,78,' + (0.12 + T.k[i] * 0.88).toFixed(2) + ')' : ly === 1 ? TRADE[i][1] : 'rgba(48,200,244,' + (0.15 + WOMEN[i] * 1.4).toFixed(2) + ')') + ';font:inherit;color:#1E1E1E;cursor:pointer;text-align:left' }));
+ style: 'position:absolute;top:86px;height:112px;left:calc(' + a + ');width:calc(' + b + ' - (' + a + '));box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;padding:12px;border:' + (i === zi ? '3px solid #1E1E1E' : '1px solid rgba(30,30,30,.18)') + ';background:' + (ly === 0 ? 'rgba(234,200,78,' + (0.12 + T.k[i] * 0.88).toFixed(2) + ')' : ly === 1 ? TRADE[i][1] : 'rgba(48,200,244,' + (0.15 + WOMEN[i] * 1.4).toFixed(2) + ')') + ';background-clip:padding-box;font:inherit;color:#1E1E1E;cursor:pointer;text-align:left;overflow:hidden' }; });
 const lis = !!(this.state && this.state.listen);
 const wave = Array.from({ length: 40 }, (_, i) => 'flex:1;background:#1E1E1E;opacity:' + (lis ? 1 : 0.55) + ';height:' + (8 + Math.round(Math.abs(Math.sin(i * 1.7 + ti) * Math.cos(i * 0.6)) * 36 * (0.4 + busy * 0.6))) + 'px');
 const lang = (this.state && this.state.lang) || 0;
@@ -361,7 +376,7 @@ const steps = [
 
 return {
 pairs: sure.map((s, i) => ({ img: 'place-' + String(24 + i), n: String(i + 1).padStart(2, '0'), t: INS[i][0], ev: INS[i][1], im: INS[i][2], dot: s ? '#1E1E1E' : 'transparent', h: i % 3 === 1 ? '180px' : '140px', imgOrder: i % 2 ? 2 : 1, txtOrder: i % 2 ? 1 : 2, cols: i % 2 ? '72px minmax(0,1.3fr) 220px minmax(0,1fr)' : '72px 220px minmax(0,1.3fr) minmax(0,1fr)' })),
-times, zones, time: T, zone: Z, layers, tracks, womenBar: 'width:' + Math.round(WOMEN[zi] * 100) + '%;background:#30C8F4', whoText: Math.round(WOMEN[zi] * 100) + '% women · ' + (100 - Math.round(WOMEN[zi] * 100)) + '% men', busyBar: 'display:block;height:100%;width:' + Math.round(busy * 100) + '%;background:#1E1E1E', busyText: busy > 0.75 ? 'Very busy' : busy > 0.45 ? 'Busy' : busy > 0.2 ? 'Some' : 'Quiet',
+times, zones, crosses, time: T, zone: Z, layers, tracks, womenBar: 'width:' + Math.round(WOMEN[zi] * 100) + '%;background:#30C8F4', whoText: Math.round(WOMEN[zi] * 100) + '% women · ' + (100 - Math.round(WOMEN[zi] * 100)) + '% men', busyBar: 'display:block;height:100%;width:' + Math.round(busy * 100) + '%;background:#1E1E1E', busyText: busy > 0.75 ? 'Very busy' : busy > 0.45 ? 'Busy' : busy > 0.2 ? 'Some' : 'Quiet',
 wave, listening: lis, notListening: !lis, listenLabel: lis ? 'Pause' : 'Play', listenAria: (lis ? 'Pause' : 'Play') + ' street sound', toggleListen: () => this.setState({ listen: !lis }),
 langs, voices, filters, spots, spot, items, steps,
 lenses, cur: { ...c, count: (sel + 1) + ' of 6 · ' + c.items.length + ' parts', isFound: sel === 0, isHeard: sel === 2, isImage: sel !== 0 && sel !== 2, isSaw: sel === 1, isMethod: sel === 5 }
