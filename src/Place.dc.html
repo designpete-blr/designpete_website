@@ -100,7 +100,7 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #D9D9D4;font-size:15px"><span style="font-weight:600">Main trades</span><span style="color:#3A3A38">{{zone.trade}}</span></div>
 <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #D9D9D4;font-size:15px;align-items:center"><span style="font-weight:600">Who is there</span><span style="display:flex;align-items:center;gap:12px"><span style="flex:1;height:8px;display:flex"><span style="{{womenBar}}"></span><span style="flex:1;background:#EFC7BB"></span></span><span style="font-size:13px;font-weight:600;min-width:120px">{{whoText}}</span></span></div>
 </div>
-<p style="margin:12px 0 0;font-size:12px;color:#5C5C5C">Sample values. To be filled from the day and night street surveys.</p></div>
+<p style="margin:12px 0 0;font-size:12px;color:#5C5C5C">From the team's day and night street surveys. 100% is the most crowded any part gets, at any hour.</p></div>
 <div style="background:#EAC84E;padding:28px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="lb">Listen to the street</div><div style="font-size:18px;font-weight:600;margin-top:6px">Part {{zone.id}} at {{time.name}}</div></div>
 <button type="button" onClick="{{toggleListen}}" aria-label="{{listenAria}}" style="width:52px;height:52px;border-radius:50%;border:0;background:#1E1E1E;color:#FFFCF3;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none"><sc-if value="{{listening}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" fill="currentColor"/><rect x="8.3" y="1.5" width="3.2" height="11" fill="currentColor"/></svg></sc-if><sc-if value="{{notListening}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></sc-if></button></div>
 <div style="display:flex;flex-direction:column;border-top:1px solid rgba(30,30,30,.25)"><sc-for list="{{tracks}}" as="tk" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:minmax(0,1fr) 96px 64px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(30,30,30,.25)"><span style="font-size:14px;font-weight:600">{{tk.name}}</span><span aria-hidden="true" style="display:flex;align-items:flex-end;gap:2px;height:22px"><sc-for list="{{tk.bars}}" as="b" hint-placeholder-count="12"><span style="{{b}}"></span></sc-for></span><button type="button" onClick="{{tk.flip}}" aria-pressed="{{tk.on}}" aria-label="{{tk.aria}}" style="{{tk.style}}">{{tk.state}}</button></div></sc-for></div>
@@ -240,11 +240,11 @@ tab: 'flex:1 1 160px;min-height:56px;padding:16px 20px;border:0;border-right:1px
 }));
 const c = L[sel];
 const TIMES = [
-{ clock: '6 am', name: 'Dawn', what: 'Waste pickup and deliveries, shutters down', pave: 'Clear, used by delivery carts', sound: 'Brooms, carts, temple bells', k: [0.15,0.1,0.15,0.1,0.1,0.1] },
-{ clock: '10 am', name: 'Morning', what: 'Shutters up, displays set out', pave: 'Display spills onto the edge', sound: 'Shutters, early bargaining', k: [0.45,0.3,0.4,0.2,0.15,0.2] },
-{ clock: '2 pm', name: 'Afternoon', what: 'Trade in full swing, parking fills', pave: 'Shared by display, parking and people', sound: 'Traffic, vendor calls', k: [0.65,0.5,0.6,0.45,0.4,0.35] },
-{ clock: '7 pm', name: 'Evening', what: 'The rush: people pause and linger', pave: 'Crowded, people spill onto the road', sound: 'Crowd, music from shops, horns', k: [1,0.6,0.95,0.5,0.45,0.4] },
-{ clock: '11 pm', name: 'Night', what: 'Trade closes, the street goes quiet', pave: 'Empty, parked cars remain', sound: 'Shutters coming down', k: [0.25,0.15,0.25,0.15,0.15,0.1] }
+{ clock: '6 am', name: 'Dawn', what: 'Waste pickup and deliveries, shutters down', pave: 'Clear, used by delivery carts', sound: 'Brooms, carts, temple bells', k: [0.29,0.57,0.71,0.86,0.29,0.14] },
+{ clock: '10 am', name: 'Morning', what: 'Shutters up, displays set out', pave: 'Display spills onto the edge', sound: 'Shutters, early bargaining', k: [0.43,0.57,0.71,0.57,0.29,0.29] },
+{ clock: '2 pm', name: 'Afternoon', what: 'Trade in full swing, parking fills', pave: 'Shared by display, parking and people', sound: 'Traffic, vendor calls', k: [0.57,0.43,0.71,0.57,0.29,0.29] },
+{ clock: '7 pm', name: 'Evening', what: 'The rush: people pause and linger', pave: 'Crowded, people spill onto the road', sound: 'Crowd, music from shops, horns', k: [0.71,0.57,0.57,0.43,0.29,0.29] },
+{ clock: '11 pm', name: 'Night', what: 'Trade closes, the street goes quiet', pave: 'Empty, parked cars remain', sound: 'Shutters coming down', k: [1.0,0.71,0.43,0.29,0.29,0.14] }
 ];
 const ZONES = [
 { id: 'A', label: '[Trade mix]', note: 'Densest display on the street; one of the two evening peaks' },
