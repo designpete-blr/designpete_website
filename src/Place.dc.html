@@ -289,10 +289,10 @@ const voices = VQ.map(v => ({ ...v, quote: '“' + v.q[lang] + '”' }));
 const fil = (this.state && this.state.f) || 0;
 const filters = ['All', 'Objects', 'Cues'].map((n, i) => ({ name: n, on: i === fil ? 'true' : 'false', pick: () => this.setState({ f: i, h: 0 }), style: segBtn(i === fil) }));
 const SPOTS = [
-{ name: 'Lemon and chilli charm', kind: 'Cue', text: 'Hung at the shop door to ward off the evil eye; changed every week. [Field note]', x: 14, y: 22 },
-{ name: 'Wall shrine', kind: 'Cue', text: 'A small shrine tucked into the wall, lit before the shutters go up. [Field note]', x: 36, y: 58 },
-{ name: 'Hand-painted price board', kind: 'Object', text: 'Painted by a local sign painter; prices chalked in and changed by hand. [Field note]', x: 62, y: 30 },
-{ name: 'Makeshift display rig', kind: 'Object', text: 'Pipes and a plank that extend the shop onto the pavement each morning. [Field note]', x: 82, y: 66 }
+{ name: 'Lemon and chilli charm', kind: 'Cue', text: 'Hung at the shop door to ward off the evil eye; changed every week. [Field note]', x: 7, y: 14 },
+{ name: 'Wall shrine', kind: 'Cue', text: 'A small shrine tucked into the wall, lit before the shutters go up. [Field note]', x: 17, y: 32 },
+{ name: 'Hand-painted price board', kind: 'Object', text: 'Painted by a local sign painter; prices chalked in and changed by hand. [Field note]', x: 76, y: 22 },
+{ name: 'Makeshift display rig', kind: 'Object', text: 'Pipes and a plank that extend the shop onto the pavement each morning. [Field note]', x: 77, y: 60 }
 ];
 const vis = SPOTS.map((p, i) => ({ ...p, i })).filter(p => fil === 0 || (fil === 1 ? p.kind === 'Object' : p.kind === 'Cue'));
 const hs = Math.min((this.state && this.state.h) || 0, vis.length - 1);
