@@ -742,12 +742,15 @@ const ly = (this.state && this.state.ly) || 0;
 const TRADE = [['Footwear','#EAC84E'],['Eateries, chai stalls, tailors, clothing','#EFC7BB'],['Retail, eateries','#30C8F4'],['Food, homes, tailoring','#FFFCF3'],['Offices, hostels','#EFC7BB'],['Condiments, sanitaryware, delivery hub','#EAC84E']];
 const WOMEN = [0.45,0.35,0.2,0.25,0.15,0.25];
 const layers = LAYERS.map((n, i) => ({ name: n, on: i === ly ? 'true' : 'false', pick: () => this.setState({ ly: i }), style: 'border:0;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:' + (i === ly ? '#1E1E1E' : 'transparent') + ';color:' + (i === ly ? '#FFFCF3' : '#1E1E1E') }));
-const TRACKS = [['Vendor calls',0.9],['Hammering',0.6],['Traffic',0.8],['Temple bells',0.4]];
-const ton = (this.state && this.state.tracks) || [true, true, true, false];
-const tracks = TRACKS.map((t, i) => ({ name: t[0], on: ton[i] ? 'true' : 'false', state: ton[i] ? 'On' : 'Off', aria: (ton[i] ? 'Mute ' : 'Play ') + t[0],
- flip: () => { const n = ton.slice(); n[i] = !n[i]; this.setState({ tracks: n }); },
- style: 'border:1px solid #1E1E1E;padding:6px 0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:' + (ton[i] ? '#1E1E1E' : 'transparent') + ';color:' + (ton[i] ? '#FFFCF3' : '#1E1E1E'),
- bars: Array.from({ length: 12 }, (_, b) => 'flex:1;background:#1E1E1E;opacity:' + (ton[i] ? 0.85 : 0.2) + ';height:' + Math.round(4 + Math.abs(Math.sin(b * 1.3 + i * 2 + ti)) * 18 * t[1]) + 'px') }));
+const SND = { 'Brooms': ['brooms', [0,1,2,3,4,5], 0.8], 'Carts': ['carts', [0,1,2,3,4,5], 1], 'Temple bells': ['bells', [3,4,5], 0.7], 'Shutters': ['shutters', [0,1,2,3,4,5], 0.8], 'Markets': ['markets', [0], 1], 'Hammering': ['hammering', [2,3], 0.7], 'Traffic': ['traffic', [4,5], 0.8], 'Crowd': ['crowd', [0,2], 1], 'Music from shops': ['music', [0,2], 0.6], 'Horns': ['horns', [4,5], 0.5] };
+const TSND = [['Brooms','Carts','Temple bells'], ['Shutters','Markets','Hammering'], ['Markets','Traffic','Hammering'], ['Crowd','Music from shops','Horns'], ['Shutters']];
+const off = (this.state && this.state.off) || {};
+const mix = TSND[ti].map(n => { const d = SND[n]; const near = d[1].indexOf(zi) >= 0; return { name: n, src: 'audio/' + d[0] + '.mp3', on: !off[n], vol: d[2] * (near ? 1 : 0.3) * (0.35 + 0.65 * T.k[zi]) }; });
+const tracks = mix.map((t, i) => ({ name: t.name, on: t.on ? 'true' : 'false', state: t.on ? 'On' : 'Off', aria: (t.on ? 'Mute ' : 'Play ') + t.name,
+ flip: () => { const n = { ...off }; n[t.name] = t.on; this.setState({ off: n }); },
+ style: 'border:1px solid #1E1E1E;padding:6px 0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:' + (t.on ? '#1E1E1E' : 'transparent') + ';color:' + (t.on ? '#FFFCF3' : '#1E1E1E'),
+ bars: Array.from({ length: 12 }, (_, b) => 'flex:1;background:#1E1E1E;opacity:' + (t.on ? 0.85 : 0.2) + ';height:' + Math.round(4 + Math.abs(Math.sin(b * 1.3 + i * 2 + ti)) * 18 * Math.min(1, t.vol * 1.4)) + 'px') }));
+if (typeof window !== 'undefined' && window.dpAudio) window.dpAudio(!!(this.state && this.state.listen) ? mix.filter(t => t.on).map(t => ({ src: t.src, vol: Math.min(1, t.vol) })) : [], () => this.setState({ listen: false }));
 Z.trade = TRADE[zi][0];
 const busy = T.k[zi];
 const times = TIMES.map((t, i) => ({ ...t, on: i === ti ? 'true' : 'false', pick: () => this.setState({ t: i }),
@@ -893,6 +896,11 @@ function paintComments(page){const root=document.getElementById('p-'+page);const
   const tx=document.createElement('p');tx.style.cssText='margin:0;padding-left:52px;max-width:64ch;font-size:17px;line-height:1.7;color:#2E2E2C;white-space:pre-line';tx.textContent=String(c.text||'');
   row.append(head,tx);list.append(row);});
 }
+const DPA={els:{},stop:null};window.__dpa=DPA;
+window.dpAudio=function(list,stop){if(list.length)DPA.stop=stop;const want={};list.forEach(t=>{want[t.src]=t.vol;});
+ Object.keys(DPA.els).forEach(k=>{if(!(k in want)){const a=DPA.els[k];a.pause();}});
+ list.forEach(t=>{let a=DPA.els[t.src];if(!a){a=new Audio(t.src);a.loop=true;a.preload='auto';DPA.els[t.src]=a;}a.volume=Math.max(0,Math.min(1,t.vol));if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}});};
+window.addEventListener('hashchange',()=>{const playing=Object.values(DPA.els).some(a=>!a.paused);Object.values(DPA.els).forEach(a=>a.pause());if(playing&&DPA.stop){const f=DPA.stop;DPA.stop=null;f();}});
 function paintAll(){Object.keys(T).forEach(paintComments);}
 function setMsg(sec,t){const m=sec.querySelector('[data-cmsg]');if(m)m.textContent=t;}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cpost]');if(!b)return;e.preventDefault();

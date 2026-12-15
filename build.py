@@ -127,6 +127,11 @@ function paintComments(page){const root=document.getElementById('p-'+page);const
   const tx=document.createElement('p');tx.style.cssText='margin:0;padding-left:52px;max-width:64ch;font-size:17px;line-height:1.7;color:#2E2E2C;white-space:pre-line';tx.textContent=String(c.text||'');
   row.append(head,tx);list.append(row);});
 }
+const DPA={els:{},stop:null};window.__dpa=DPA;
+window.dpAudio=function(list,stop){if(list.length)DPA.stop=stop;const want={};list.forEach(t=>{want[t.src]=t.vol;});
+ Object.keys(DPA.els).forEach(k=>{if(!(k in want)){const a=DPA.els[k];a.pause();}});
+ list.forEach(t=>{let a=DPA.els[t.src];if(!a){a=new Audio(t.src);a.loop=true;a.preload='auto';DPA.els[t.src]=a;}a.volume=Math.max(0,Math.min(1,t.vol));if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}});};
+window.addEventListener('hashchange',()=>{const playing=Object.values(DPA.els).some(a=>!a.paused);Object.values(DPA.els).forEach(a=>a.pause());if(playing&&DPA.stop){const f=DPA.stop;DPA.stop=null;f();}});
 function paintAll(){Object.keys(T).forEach(paintComments);}
 function setMsg(sec,t){const m=sec.querySelector('[data-cmsg]');if(m)m.textContent=t;}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cpost]');if(!b)return;e.preventDefault();
