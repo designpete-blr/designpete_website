@@ -94,7 +94,7 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 <sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" aria-label="{{z.aria}}" style="{{z.style}}"><span style="font-size:28px;font-weight:500">{{z.id}}</span><span style="font-size:12px;font-weight:600;line-height:1.25">{{z.label}}</span></button></sc-for>
 <span style="position:absolute;left:calc(24px + 30px);top:220px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#1E1E1E">Veerapillai Street →</span>
 </div></div>
-<div style="display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:12px;color:#5C5C5C"><span>0 m · Jumma Masjid St end</span><span>Street length 650 m · cross streets are indicative, not to scale</span><span>650 m · beyond Kamaraj Rd</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:12px;color:#5C5C5C"><span>0 m · Jumma Masjid St end</span><span>Street length 650 m · cross streets are indicative, not to scale</span><span>650 m · St. John's Rd end</span></div>
 <div class="g" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:36px;padding-top:32px;border-top:1px solid #D9D9D4">
 <div><div class="lb">Part {{zone.id}} · {{time.name}}, {{time.clock}}</div><h4 style="margin:10px 0 0;font-size:26px;font-weight:500">{{time.what}}</h4>
 <div style="margin-top:18px;border-top:1px solid #1E1E1E">
@@ -322,8 +322,8 @@ Z.trade = TRADE[zi][0];
 const busy = T.k[zi];
 const times = TIMES.map((t, i) => ({ ...t, on: i === ti ? 'true' : 'false', pick: () => this.setState({ t: i }),
  dot: 'width:' + (i === ti ? 30 : 18) + 'px;height:' + (i === ti ? 30 : 18) + 'px;margin:' + (i === ti ? 0 : 6) + 'px 0;border-radius:50%;background:' + (i === ti ? '#1E1E1E' : '#FFFFFF') + ';border:2px solid #1E1E1E;position:relative;z-index:1' }));
-const S = 24, G = 5, CW = [26, 26, 26, 26, 26, 42];
-const CN = ['Jumma Masjid St', 'Lubbay Masjid St', 'Jewellers St', 'Narayan Pillai St', 'Laxmana Mudaliar St', 'Kamaraj Rd'];
+const S = 24, G = 5, CW = [26, 26, 26, 26, 26, 42, 26];
+const CN = ['Jumma Masjid St', 'Lubbay Masjid St', 'Jewellers St', 'Narayan Pillai St', 'Laxmana Mudaliar St', 'Kamaraj Rd', "St. John's Rd"];
 const U = '((100% - ' + (2 * S + CW.reduce((a, b) => a + b, 0) + 12 * G) + 'px) / 6)';
 const cum = (n) => CW.slice(0, n).reduce((a, b) => a + b, 0);
 const at = (n, px) => 'calc(' + n + ' * ' + U + ' + ' + px + 'px)';
@@ -332,8 +332,8 @@ const crosses = CN.map((n, i) => { const near = i === zi || i === zi + 1; const 
  return { name: n,
  strip: 'position:absolute;' + pos + 'top:26px;bottom:0;box-sizing:border-box;background-color:#EEEAE0;border-left:2px solid #C9C4B6;border-right:2px solid #C9C4B6;' + dash,
  patch: 'position:absolute;' + pos + 'top:76px;height:132px;background:#EEEAE0',
- label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (i === 0 ? 'left:0' : 'left:' + at(i, S + cum(i) + i * 2 * G + CW[i] / 2) + ';transform:translateX(-50%)') + ';font-weight:' + (near ? '700' : (i === 5 ? '600' : '400')) + ';color:' + (near ? '#1E1E1E' : '#5C5C5C') + (near ? ';text-decoration:underline;text-decoration-color:#EAC84E;text-decoration-thickness:3px;text-underline-offset:4px' : '') }; });
-const zones = ZONES.map((z, i) => ({ ...z, aria: 'Part ' + z.id + ', ' + CN[i] + (i < 5 ? ' to ' + CN[i + 1] : ' and beyond'), on: i === zi ? 'true' : 'false', pick: () => this.setState({ z: i }),
+ label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (i === 0 ? 'left:0' : i === 6 ? 'right:0' : 'left:' + at(i, S + cum(i) + i * 2 * G + CW[i] / 2) + ';transform:translateX(-50%)') + ';font-weight:' + (near ? '700' : (i === 5 ? '600' : '400')) + ';color:' + (near ? '#1E1E1E' : '#5C5C5C') + (near ? ';text-decoration:underline;text-decoration-color:#EAC84E;text-decoration-thickness:3px;text-underline-offset:4px' : '') }; });
+const zones = ZONES.map((z, i) => ({ ...z, aria: 'Part ' + z.id + ', ' + CN[i] + ' to ' + CN[i + 1], on: i === zi ? 'true' : 'false', pick: () => this.setState({ z: i }),
  label: ly === 0 ? Math.round(T.k[i] * 100) + '% busy' : ly === 1 ? TRADE[i][0] : Math.round(WOMEN[i] * 100) + '% women',
  style: 'position:absolute;top:86px;height:112px;left:' + at(i, S + cum(i + 1) + (2 * i + 1) * G) + ';width:calc' + U + ';box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;padding:12px;border:' + (i === zi ? '3px solid #1E1E1E' : '1px solid rgba(30,30,30,.18)') + ';background:' + (ly === 0 ? 'rgba(234,200,78,' + (0.12 + T.k[i] * 0.88).toFixed(2) + ')' : ly === 1 ? TRADE[i][1] : 'rgba(48,200,244,' + (0.15 + WOMEN[i] * 1.4).toFixed(2) + ')') + ';background-clip:padding-box;font:inherit;color:#1E1E1E;cursor:pointer;text-align:left;overflow:hidden' }));
 const lis = !!(this.state && this.state.listen);
