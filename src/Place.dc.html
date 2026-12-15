@@ -266,11 +266,11 @@ const LAYERS = ['How busy', 'Trades', 'Who is there'];
 const ly = (this.state && this.state.ly) || 0;
 const TRADE = [['Footwear','#EAC84E'],['Eateries, chai stalls, tailors, clothing','#EFC7BB'],['Retail, eateries','#30C8F4'],['Food, homes, tailoring','#FFFCF3'],['Offices, hostels','#EFC7BB'],['Condiments, sanitaryware, delivery hub','#EAC84E']];
 const WOMEN_T = [
-[0.45,0.35,0.2,0.25,0.15,0.25],
-[0.45,0.35,0.2,0.25,0.15,0.25],
-[0.45,0.35,0.2,0.25,0.15,0.25],
-[0.45,0.35,0.2,0.25,0.15,0.25],
-[0.45,0.35,0.2,0.25,0.15,0.25]
+[0.1,0.1,0.25,0.1,0.25,0.35],
+[0.1,0.15,0.15,0.15,0.2,0.25],
+[0.25,0.2,0.2,0.15,0.15,0.25],
+[0.45,0.35,0.3,0.3,0.2,0.35],
+[0.55,0.4,0.3,0.35,0.25,0.45]
 ];
 const WOMEN = WOMEN_T[ti];
 const layers = LAYERS.map((n, i) => ({ name: n, on: i === ly ? 'true' : 'false', pick: () => this.setState({ ly: i }), style: 'border:0;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:' + (i === ly ? '#1E1E1E' : 'transparent') + ';color:' + (i === ly ? '#FFFCF3' : '#1E1E1E') }));
