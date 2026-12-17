@@ -473,7 +473,7 @@ const MOVE = [
  { id: 'park', name: 'Parked vehicles', sw: '#3E4C6D' },
  { id: 'crowd', name: 'Crowds', sw: '#A98BD6' },
  { id: 'trees', name: 'Trees', sw: '#5E9E4B' }];
-const act = st.wsAct || { traffic: true, park: true, crowd: true, trees: true, food: true };
+const act = st.wsAct || { traffic: true, trees: true, food: true };
 const CAT = {}; D.CATS.forEach(c => { CAT[c.id] = c; });
 const set = (k, v) => { const n = { ...act }; n[k] = v; this.setState({ wsAct: n, wsSel: null }); };
 const chip = (on, col) => 'display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #1E1E1E;border-radius:20px;background:' + (on ? '#1E1E1E' : 'transparent') + ';color:' + (on ? '#FFFCF3' : '#1E1E1E');
