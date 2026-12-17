@@ -896,8 +896,9 @@ const placeF = D.CATS.map(c => ({ name: c.name, on: act[c.id] ? 'true' : 'false'
 const allIds = MOVE.map(m => m.id).concat(D.CATS.map(c => c.id));
 const X = [0, 16.667, 33.333, 50, 66.667, 83.333, 100];
 const crosses = D.CROSS.map((n, i) => ({ name: n,
- strip: 'position:absolute;left:calc(' + X[i] + '% - 12px);width:24px;top:22px;height:238px;box-sizing:border-box;background:linear-gradient(#CFC9BB 0 78px,transparent 78px 158px,#CFC9BB 158px) left top/2px 100% no-repeat,linear-gradient(#CFC9BB 0 78px,transparent 78px 158px,#CFC9BB 158px) right top/2px 100% no-repeat,#E6E1D5;z-index:1',
- label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;color:#5C5C5C;' + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
+ strip: (() => { const big = n === 'Kamaraj Rd'; const w = big ? 28 : 24; const e = big ? '#A99F8A' : '#CFC9BB'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
+  return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? '#D8D0BE' : '#E6E1D5') + ';z-index:1'; })(),
+ label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (n === 'Kamaraj Rd' ? 'color:#1E1E1E;font-weight:700;' : 'color:#5C5C5C;') + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
 const blocks = [];
 for (let i = 0; i < 6; i++) { [[30, 56], [194, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + 14px);width:calc(16.667% - 28px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #DEDAD0;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEEAE0 22px 23px)')); }
 const ent = (x) => (0.1 + x * 0.012).toFixed(2) + 's';
