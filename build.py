@@ -42,7 +42,13 @@ def scope_css(css, sc):
                 k += 1
             out.append(sel + '{' + scope_css(css[j+1:k-1], sc) + '}'); i = k; continue
         if sel.startswith('@'):
-            k = css.find('}', j); out.append(css[i:k+1]); i = k + 1; continue
+            # keep the whole block (keyframes, font-face...), matching nested braces
+            depth = 1; k = j + 1
+            while depth and k < len(css):
+                if css[k] == '{': depth += 1
+                elif css[k] == '}': depth -= 1
+                k += 1
+            out.append(sel + css[j:k]); i = k; continue
         k = css.find('}', j)
         body = css[j+1:k]
         if sel in ('body', 'html'): out.append(f'{sc}{{{body}}}')

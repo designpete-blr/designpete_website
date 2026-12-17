@@ -464,46 +464,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E
 #p-place [style*="font-size:56px"]{font-size:38px!important}
 #p-place [style*="font-size:52px"],#p-place [style*="font-size:48px"]{font-size:34px!important}
 #p-place [style*="font-size:44px"],#p-place [style*="font-size:40px"],#p-place [style*="font-size: 40px"]{font-size:30px!important}}
-
-
-
-@keyframes dpFlowE{from{background-position:0 0}
-#p-place to{background-position:36px 0}
-#p-place }
-@keyframes dpFlowW{from{background-position:0 0}
-#p-place to{background-position:-60px 0}
-#p-place }
-@keyframes dpJam{0%,100%{opacity:1}
-#p-place 50%{opacity:.55}
-#p-place }
-@keyframes dpLab{from{transform:translate(var(--tx),4px)}
-#p-place to{transform:translate(var(--tx),0)}
-#p-place }
-@keyframes dpFade{from{opacity:.25}
-#p-place to{opacity:1}
-#p-place }
-@keyframes dpWalk{0%,100%{transform:translate(0,0)}
-#p-place 50%{transform:translate(3px,-1px)}
-#p-place }
-@keyframes dpSway{0%,100%{transform:scale(1)}
-#p-place 50%{transform:scale(1.05)}
-#p-place }
-@keyframes dpPark{from{transform:translateY(-6px) rotate(var(--r))}
-#p-place to{transform:translateY(0) rotate(var(--r))}
-#p-place }
-@keyframes dpPing{0%{transform:scale(1);opacity:.7}
-#p-place 100%{transform:scale(2.5);opacity:0}
-#p-place }
-@keyframes dpPop{0%{transform:scale(.45)}
-#p-place 60%{transform:scale(1.18)}
-#p-place 100%{transform:scale(1)}
-#p-place }
-@keyframes dpGrow{from{opacity:.3}
-#p-place to{opacity:1}
-#p-place }
-@keyframes dpSpin{to{transform:rotate(360deg)}
-#p-place }
-@media (prefers-reduced-motion: reduce){.dpa,.dpr,.dps,.dpm{animation:none!important}
+@keyframes dpFlowE{from{background-position:0 0}to{background-position:36px 0}}
+@keyframes dpFlowW{from{background-position:0 0}to{background-position:-60px 0}}
+@keyframes dpJam{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes dpLab{from{transform:translate(var(--tx),4px)}to{transform:translate(var(--tx),0)}}
+@keyframes dpFade{from{opacity:.25}to{opacity:1}}
+@keyframes dpWalk{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-1px)}}
+@keyframes dpSway{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes dpPark{from{transform:translateY(-6px) rotate(var(--r))}to{transform:translateY(0) rotate(var(--r))}}
+@keyframes dpPing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.5);opacity:0}}
+@keyframes dpPop{0%{transform:scale(.45)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes dpGrow{from{opacity:.3}to{opacity:1}}
+@keyframes dpSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){#p-place .dpa,#p-place .dpr,#p-place .dps,#p-place .dpm{animation:none!important}}
 /* proposal */
 #p-proposal{margin:0;background:#FFFCF3;color:#1E1E1E;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
 #p-proposal a{color:#1E1E1E}
