@@ -476,6 +476,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E
 @keyframes dpPop{0%{transform:scale(.45)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes dpGrow{from{opacity:.3}to{opacity:1}}
 @keyframes dpSpin{to{transform:rotate(360deg)}}
+@keyframes dpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dpFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dpWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes dpTreeIn{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes dpParkIn{from{opacity:0;transform:translateY(-8px) rotate(var(--r))}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes dpPopIn{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){#p-place .dpa,#p-place .dpr,#p-place .dps,#p-place .dpm{animation:none!important}}
 /* proposal */
 #p-proposal{margin:0;background:#FFFCF3;color:#1E1E1E;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
@@ -870,8 +876,19 @@ const MOVE = [
  { id: 'crowd', name: 'Crowds', sw: '#A98BD6' },
  { id: 'trees', name: 'Trees', sw: '#5E9E4B' }];
 const act = st.wsAct || { traffic: true, trees: true, food: true };
+const SITE = typeof location !== 'undefined' && !/claude/i.test(location.hostname);
+const NOW = Date.now();
+const intro = SITE && !!st.wsIntroAt && NOW - st.wsIntroAt < 600;
+const fresh = SITE && st.wsNewAt && NOW - st.wsNewAt < 600 ? st.wsNew : null;
+const anim = (id) => intro || fresh === '*' || fresh === id;
+const dly = (x, extra) => (x * 0.012 + (extra || 0)).toFixed(2) + 's';
+if (SITE && !st.wsIntroAt && typeof IntersectionObserver !== 'undefined' && typeof document !== 'undefined') setTimeout(() => {
+ if (this.state && this.state.wsIntroAt) return; if (this._wsObs) this._wsObs.disconnect();
+ const tg = document.querySelector('#street-uses [aria-label="Top view of Veerapillai Street"]') || document.querySelector('[aria-label="Top view of Veerapillai Street"]'); if (!tg) return;
+ this._wsObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this._wsObs.disconnect(); this.setState({ wsIntroAt: Date.now() }); } }, { threshold: 0.3 });
+ this._wsObs.observe(tg); }, 0);
 const CAT = {}; D.CATS.forEach(c => { CAT[c.id] = c; });
-const set = (k, v) => { const n = { ...act }; n[k] = v; this.setState({ wsAct: n, wsSel: null }); };
+const set = (k, v) => { const n = { ...act }; n[k] = v; this.setState({ wsAct: n, wsSel: null, wsNew: v ? k : null, wsNewAt: Date.now() }); };
 const chip = (on, col) => 'display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #1E1E1E;border-radius:20px;background:' + (on ? '#1E1E1E' : 'transparent') + ';color:' + (on ? '#FFFCF3' : '#1E1E1E');
 const swd = (col, on) => 'width:11px;height:11px;border-radius:50%;background:' + col + ';box-shadow:0 0 0 1px ' + (on ? '#FFFCF3' : 'rgba(30,30,30,.2)');
 const moveF = MOVE.map(m => ({ name: m.name, on: act[m.id] ? 'true' : 'false', flip: () => set(m.id, !act[m.id]), style: chip(act[m.id]), sw: swd(m.sw, act[m.id]) }));
@@ -885,20 +902,20 @@ const blocks = [];
 for (let i = 0; i < 6; i++) { [[30, 56], [234, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + 14px);width:calc(16.667% - 28px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #DEDAD0;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEEAE0 22px 23px)')); }
 const ent = (x) => (0.1 + x * 0.012).toFixed(2) + 's';
 // trees
-const trees = act.trees ? D.TREES.map(t => 'position:absolute;z-index:3;left:calc(' + t[0] + '% - ' + t[2] / 2 + 'px);top:' + (t[1] - t[2] / 2) + 'px;width:' + t[2] + 'px;height:' + t[2] + 'px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#A9D38A 0,#6DAA52 45%,#467E36 100%);box-shadow:0 3px 6px rgba(30,60,20,.28);opacity:.95;animation:dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out -' + (t[0] % 4).toFixed(1) + 's infinite') : [];
+const trees = act.trees ? D.TREES.map(t => 'position:absolute;z-index:3;left:calc(' + t[0] + '% - ' + t[2] / 2 + 'px);top:' + (t[1] - t[2] / 2) + 'px;width:' + t[2] + 'px;height:' + t[2] + 'px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#A9D38A 0,#6DAA52 45%,#467E36 100%);box-shadow:0 3px 6px rgba(30,60,20,.28);opacity:.95;animation:' + (anim('trees') ? 'dpTreeIn .7s cubic-bezier(.2,.8,.2,1) ' + dly(t[0]) + ' both,dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out ' + dly(t[0], 0.7) + ' infinite' : 'dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out -' + (t[0] % 4).toFixed(1) + 's infinite')) : [];
 // traffic: lanes coloured by how heavy the moving traffic was
 const LC = ['#3FAE5A', '#F2C230', '#F0883A', '#D9483B'];
 const tlines = [];
 if (act.traffic) D.TLEV.forEach(t => { [140, 176].forEach((y, k) => {
- tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + y + 'px;height:7px;background:' + LC[t[2]] + (t[2] === 3 ? ';animation:dpJam 1.4s ease-in-out infinite' : ''));
- tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + (y + 2) + 'px;height:3px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 18px);animation:' + (k === 0 ? 'dpFlowE ' : 'dpFlowW ') + [0.9, 1.6, 2.6, 5][t[2]] + 's linear infinite'); }); });
+ tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + y + 'px;height:7px;background:' + LC[t[2]] + ';animation:' + [anim('traffic') ? 'dpWipe .9s ease-out ' + dly(t[0]) + ' both' : '', t[2] === 3 ? 'dpJam 1.4s ease-in-out infinite' : ''].filter(Boolean).join(',') );
+ tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + (y + 2) + 'px;height:3px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 18px);animation:' + (anim('traffic') ? 'dpWipe .9s ease-out ' + dly(t[0]) + ' both,' : '') + (k === 0 ? 'dpFlowE ' : 'dpFlowW ') + [0.9, 1.6, 2.6, 5][t[2]] + 's linear infinite'); }); });
 // parking
 const SC = ['#3E4C6D', '#B5483E', '#2B2B2B', '#8A97AD', '#D8D8D2', '#5C7A5C'];
-const scoot = act.park ? D.SCOOT.map(s => '--r:' + s[3] + 'deg;position:absolute;z-index:3;left:' + s[0] + '%;top:' + (s[1] - 5) + 'px;width:4px;height:10px;border-radius:2px;background:' + SC[s[2]] + ';box-shadow:0 0 0 0.5px rgba(30,30,30,.4);transform:rotate(' + s[3] + 'deg)') : [];
-const kcars = act.park ? D.KCARS.map(c => 'position:absolute;z-index:3;left:calc(' + c[0] + '% - 10px);top:' + c[1] + 'px;width:20px;height:11px;border-radius:3px;background:#F4F3EE;border:1px solid #8E8E86;box-sizing:border-box') : [];
+const scoot = act.park ? D.SCOOT.map(s => '--r:' + s[3] + 'deg;position:absolute;z-index:3;left:' + s[0] + '%;top:' + (s[1] - 5) + 'px;width:4px;height:10px;border-radius:2px;background:' + SC[s[2]] + ';box-shadow:0 0 0 0.5px rgba(30,30,30,.4);transform:rotate(' + s[3] + 'deg)' + (anim('park') ? ';animation:dpParkIn .45s ease-out ' + dly(s[0]) + ' both' : '')) : [];
+const kcars = act.park ? D.KCARS.map(c => 'position:absolute;z-index:3;left:calc(' + c[0] + '% - 10px);top:' + c[1] + 'px;width:20px;height:11px;border-radius:3px;background:#F4F3EE;border:1px solid #8E8E86;box-sizing:border-box' + (anim('park') ? ';animation:dpIn .5s ease-out ' + dly(c[0]) + ' both' : '')) : [];
 // crowds
 const PC = ['#C2524A', '#3E5C8A', '#E0A43A', '#6B4E8A', '#2F2F2F', '#D97B9A', '#4E8A6B', '#8A6B4E', '#E8E2D0'];
-const people = act.crowd ? D.PEOPLE.map(p => 'position:absolute;z-index:4;left:calc(' + p[0] + '% - 3px);top:' + (p[1] - 3) + 'px;width:6px;height:6px;border-radius:50%;background:' + PC[p[2]] + ';box-shadow:0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(30,30,30,.35);animation:dpWalk ' + p[3] + 's ease-in-out -' + p[4] + 's infinite') : [];
+const people = act.crowd ? D.PEOPLE.map(p => 'position:absolute;z-index:4;left:calc(' + p[0] + '% - 3px);top:' + (p[1] - 3) + 'px;width:6px;height:6px;border-radius:50%;background:' + PC[p[2]] + ';box-shadow:0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(30,30,30,.35);animation:' + (anim('crowd') ? 'dpIn .6s ease-out ' + dly(p[0]) + ' both,' : '') + 'dpWalk ' + p[3] + 's ease-in-out -' + p[4] + 's infinite') : [];
 // places
 const vis = D.ITEMS.map((h, i) => ({ ...h, i })).filter(h => act[h.cat]);
 let si = st.wsSel;
@@ -907,13 +924,13 @@ const pick = (i) => () => this.setState({ wsSel: i });
 const hex = (c, a) => { const n = parseInt(c.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
 const zones = vis.filter(h => h.kind === 'zone').map(h => { const c = CAT[h.cat]; const on = h.i === si; const t = h.side === 'n' ? 30 : 234;
  return { pick: pick(h.i), on: on ? 'true' : 'false', aria: c.name + ': ' + h.name + ', Part ' + h.part, label: '',
- style: 'position:absolute;z-index:2;left:' + h.x1 + '%;width:calc(' + (h.x2 - h.x1) + '%);top:' + t + 'px;height:56px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;cursor:pointer;font:inherit;color:#1E1E1E;text-align:left;overflow:hidden;background:' + hex(c.dot, 0.35) + ';border:' + (on ? '3px solid #1E1E1E' : '1px solid ' + hex(c.dot, 0.7)) + ';',
+ style: 'position:absolute;z-index:2;left:' + h.x1 + '%;width:calc(' + (h.x2 - h.x1) + '%);top:' + t + 'px;height:56px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;cursor:pointer;font:inherit;color:#1E1E1E;text-align:left;overflow:hidden;background:' + hex(c.dot, 0.35) + ';border:' + (on ? '3px solid #1E1E1E' : '1px solid ' + hex(c.dot, 0.7)) + ';' + (anim(h.cat) ? ';animation:dpWipe .8s cubic-bezier(.3,.7,.2,1) ' + dly(h.x1) + ' both' : ''),
  tx: 'font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }; });
 const dots = vis.filter(h => h.kind === 'dot').map(h => { const c = CAT[h.cat]; const on = h.i === si; const dark = h.cat === 'sign';
  const core = on ? 26 : 18; const cy = h.side === 'n' ? 86 : 234; const per = 2.8; const d0 = ((h.x * 0.037) % per).toFixed(2);
  const ring = (dl) => 'position:absolute;left:50%;top:50%;width:' + core + 'px;height:' + core + 'px;margin:-' + core / 2 + 'px 0 0 -' + core / 2 + 'px;border-radius:50%;box-sizing:border-box;border:2px solid ' + (on ? '#1E1E1E' : c.dot) + ';transform:scale(1.6);opacity:.25;animation:dpPing ' + per + 's cubic-bezier(.2,.6,.3,1) ' + dl + 's infinite;pointer-events:none';
  return { pick: pick(h.i), on: on ? 'true' : 'false', aria: c.name + ': ' + h.name + ', Part ' + h.part, title: h.name,
- style: 'position:absolute;left:calc(' + h.x + '% - 20px);top:' + (cy - 20) + 'px;width:40px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;font:inherit;z-index:' + (on ? 7 : 6),
+ style: 'position:absolute;left:calc(' + h.x + '% - 20px);top:' + (cy - 20) + 'px;width:40px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;font:inherit;z-index:' + (on ? 7 : 6) + (anim(h.cat) ? ';animation:dpPopIn .55s ease-out ' + dly(h.x, 0.15) + ' both' : ''),
  halo: 'position:absolute;inset:' + (on ? 0 : 6) + 'px;border-radius:50%;background:' + hex(c.dot, on ? 0.3 : 0.22),
  spin: on ? 'position:absolute;inset:-5px;border-radius:50%;border:2px dashed #1E1E1E;animation:dpSpin 9s linear infinite' : 'display:none',
  r1: ring(d0), r2: ring((+d0 + per / 2).toFixed(2)),
@@ -923,7 +940,7 @@ const place = (h, text, main) => { const gap = main ? 1.2 : 3.5; const maxLane =
  const w = Math.min(190, text.length * 6.6 + 16) / CW * 100; let a = h.x - w / 2; if (a < 0) a = 0; if (a + w > 100) a = 100 - w;
  const L = lanes[h.side]; const k = L.slice(0, maxLane).findIndex(iv => iv.every(([p, q]) => a + w < p - gap || a > q + gap)); if (k < 0) return false; L[k].push([a, a + w]);
  const c = CAT[h.cat]; const top = h.side === 'n' ? [62, 43][k] : [252, 271][k];
- labels.push({ text, style: 'position:absolute;z-index:7;left:' + a + '%;top:' + top + 'px;max-width:190px;box-sizing:border-box;padding:2px 6px;background:' + (main ? hex(c.dot, 0.22) : '#FFFFFF') + ';color:#1E1E1E;border:' + (main ? 2 : 1) + 'px solid ' + hex(c.dot, 0.95) + ';box-shadow:0 1px 2px rgba(30,30,30,.12);font-size:10.5px;font-weight:' + (main ? 700 : 600) + ';line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none' });
+ labels.push({ text, style: 'position:absolute;z-index:7;left:' + a + '%;top:' + top + 'px;max-width:190px;box-sizing:border-box;padding:2px 6px;background:' + (main ? hex(c.dot, 0.22) : '#FFFFFF') + ';color:#1E1E1E;border:' + (main ? 2 : 1) + 'px solid ' + hex(c.dot, 0.95) + ';box-shadow:0 1px 2px rgba(30,30,30,.12);font-size:10.5px;font-weight:' + (main ? 700 : 600) + ';line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none' + (anim(h.cat) ? ';animation:dpFadeIn .5s ease-out ' + dly(h.x, 0.45) + ' both' : '') });
  return true; };
 const ALL = D.ITEMS.map((h, i) => ({ ...h, i }));
 const RANK = (h) => (/temple|Masjid/i.test(h.main) ? 0 : h.cat === 'food' ? 1 : h.cat === 'sign' ? 3 : 2);
@@ -935,7 +952,7 @@ vis.filter(h => h.kind === 'zone' && (h.x2 - h.x1) > 4).sort((a, b) => (a.x2 - a
  const tw = (h.name.length * 6.4 + 14) / 940 * 100; const w = Math.min(tw, 18, h.x2 - h.x1 - 0.5); let a = null;
  for (let t = h.x1; t + w <= h.x2 + 0.01; t += 0.5) { if (zrow[h.side].every(([p, q]) => t + w < p - 1 || t > q + 1)) { a = t; break; } }
  if (a == null) return; zrow[h.side].push([a, a + w]);
- zlabels.push({ text: h.name, style: 'position:absolute;z-index:6;left:' + a + '%;width:' + w + '%;top:' + (h.side === 'n' ? 26 : 292) + 'px;box-sizing:border-box;padding:1px 5px;background:' + hex(c.dot, 0.9) + ';color:#1E1E1E;font-size:10px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none' }); });
+ zlabels.push({ text: h.name, style: 'position:absolute;z-index:6;left:' + a + '%;width:' + w + '%;top:' + (h.side === 'n' ? 26 : 292) + 'px;box-sizing:border-box;padding:1px 5px;background:' + hex(c.dot, 0.9) + ';color:#1E1E1E;font-size:10px;font-weight:700;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none' + (anim(h.cat) ? ';animation:dpFadeIn .5s ease-out ' + dly(h.x1, 0.45) + ' both' : '') }); });
 const S = si != null ? D.ITEMS[si] : null;
 let hasTag = false, tagStyle = '', tagText = '';
 if (S) { const mid = S.kind === 'dot' ? S.x : (S.x1 + S.x2) / 2; hasTag = true; tagText = S.name;
@@ -965,8 +982,8 @@ const RD = {
 const reads = MOVE.filter(m => act[m.id]).map(m => ({ ...RD[m.id], sw: 'width:12px;height:12px;border-radius:50%;background:' + RD[m.id].sw }));
 return { labels, lmarks, zlabels, legend: act.traffic ? [['Easy', LC[0]], ['Moderate', LC[1]], ['Busy', LC[2]], ['Jammed', LC[3]]].map(([n, c]) => ({ n, sw: 'width:22px;height:7px;border-radius:2px;background:' + c })) : [], hasLegend: !!act.traffic, moveF, placeF, crosses, blocks, zones, trees, tlines, scoot, kcars, people, dots, hasTag, tagStyle, tagText,
  showJam: !!act.traffic, hasMove: reads.length > 0, reads, sel: sel || {}, hasSel: !!sel, noSel: !sel, selCard, groups,
- allOn: () => { const n = {}; allIds.forEach(k => { n[k] = true; }); this.setState({ wsAct: n, wsSel: null }); },
- allOff: () => { const n = {}; allIds.forEach(k => { n[k] = false; }); this.setState({ wsAct: n, wsSel: null }); } };
+ allOn: () => { const n = {}; allIds.forEach(k => { n[k] = true; }); this.setState({ wsAct: n, wsSel: null, wsNew: '*', wsNewAt: Date.now() }); },
+ allOff: () => { const n = {}; allIds.forEach(k => { n[k] = false; }); this.setState({ wsAct: n, wsSel: null, wsNew: null }); } };
 })();
 return {
 ws: WS,
