@@ -499,12 +499,13 @@ const moveF = MOVE.map(m => ({ name: m.name, on: act[m.id] ? 'true' : 'false', f
 const placeF = D.CATS.map(c => ({ name: c.name, on: act[c.id] ? 'true' : 'false', flip: () => set(c.id, !act[c.id]), style: chip(act[c.id]), sw: swd(c.dot, act[c.id]) }));
 const allIds = MOVE.map(m => m.id).concat(D.CATS.map(c => c.id));
 const X = [0, 16.667, 33.333, 50, 66.667, 83.333, 100];
+const HW = D.CROSS.map(n => /Narayan Pillai|Kamaraj/.test(n) ? 18 : 12);
 const crosses = D.CROSS.map((n, i) => ({ name: n,
- strip: (() => { const big = n === 'Kamaraj Rd'; const w = big ? 28 : 24; const e = big ? '#A99F8A' : '#CFC9BB'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
+ strip: (() => { const big = HW[i] > 12; const w = HW[i] * 2; const e = big ? '#A99F8A' : '#CFC9BB'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
   return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? '#D8D0BE' : '#E6E1D5') + ';z-index:1'; })(),
- label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (n === 'Kamaraj Rd' ? 'color:#1E1E1E;font-weight:700;' : 'color:#5C5C5C;') + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
+ label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (HW[i] > 12 ? 'color:#1E1E1E;font-weight:700;' : 'color:#5C5C5C;') + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
 const blocks = [];
-for (let i = 0; i < 6; i++) { [[30, 56], [194, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + 14px);width:calc(16.667% - 28px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #DEDAD0;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEEAE0 22px 23px)')); }
+for (let i = 0; i < 6; i++) { [[30, 56], [194, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + ' + (HW[i] + 2) + 'px);width:calc(16.667% - ' + (HW[i] + HW[i + 1] + 4) + 'px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #DEDAD0;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEEAE0 22px 23px)')); }
 const ent = (x) => (0.1 + x * 0.012).toFixed(2) + 's';
 // trees
 const trees = act.trees ? D.TREES.map(t => 'position:absolute;z-index:3;left:calc(' + t[0] + '% - ' + t[2] / 2 + 'px);top:' + (t[1] - t[2] / 2) + 'px;width:' + t[2] + 'px;height:' + t[2] + 'px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#A9D38A 0,#6DAA52 45%,#467E36 100%);box-shadow:0 3px 6px rgba(30,60,20,.28);opacity:.95;animation:' + (anim('trees') ? 'dpTreeIn .7s cubic-bezier(.2,.8,.2,1) ' + dly(t[0]) + ' both,dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out ' + dly(t[0], 0.7) + ' infinite' : 'dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out -' + (t[0] % 4).toFixed(1) + 's infinite')) : [];
