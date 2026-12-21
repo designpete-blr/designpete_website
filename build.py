@@ -159,6 +159,17 @@ const HOLE=/\{\{\s*([\w.$]+)\s*\}\}/g;
 function look(ctx,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;let c=ctx;for(const k of p.split('.')){if(c==null)return '';c=c[k];}return c==null?'':c;}
 function sub(str,ctx){return str.replace(HOLE,(m,p)=>{const v=look(ctx,p);return (typeof v==='object'||typeof v==='function')?'':String(v);});}
 function one(a){const m=/\{\{\s*([\w.$]+)\s*\}\}/.exec(a||'');return m?m[1]:'';}
+function onSet(el,ty,fn){el.__on=el.__on||{};el.__on[ty]=fn;el.__lis=el.__lis||{};if(!el.__lis[ty]){el.__lis[ty]=1;el.addEventListener(ty,e=>{const f=el.__on&&el.__on[ty];if(f)f(e);});}}
+function morphEl(o,n){for(const a of [...n.attributes])if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+ for(const a of [...o.attributes])if(!n.hasAttribute(a.name)&&a.name!=='open')o.removeAttribute(a.name);
+ if(o.__on)Object.keys(o.__on).forEach(k=>{o.__on[k]=null;});if(n.__on)Object.keys(n.__on).forEach(k=>onSet(o,k,n.__on[k]));
+ if(o.tagName==='TEXTAREA'||o.tagName==='INPUT'||o.tagName==='SELECT')return;morphKids(o,n);}
+function morphKids(o,n){const nk=[...n.childNodes];nk.forEach((b,i)=>{const a=o.childNodes[i];
+ if(!a){o.appendChild(b);return;}
+ if(a.nodeType!==b.nodeType||(a.nodeType===1&&a.tagName!==b.tagName)){o.replaceChild(b,a);return;}
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}
+ morphEl(a,b);});
+ while(o.childNodes.length>nk.length)o.removeChild(o.lastChild);}
 function walk(node,ctx){
  for(const ch of [...node.childNodes]){
   if(ch.nodeType===3){if(ch.nodeValue.indexOf('{{')>=0)ch.nodeValue=sub(ch.nodeValue,ctx);continue;}
@@ -171,12 +182,12 @@ function walk(node,ctx){
   for(const a of [...ch.attributes]){
    if(a.name.startsWith('hint-placeholder')){ch.removeAttribute(a.name);continue;}
    if(a.value.indexOf('{{')<0)continue;
-   if(a.name.startsWith('on')){const fn=look(ctx,one(a.value));ch.removeAttribute(a.name);if(typeof fn==='function')ch.addEventListener(a.name.slice(2),e=>{fn(e);});}
+   if(a.name.startsWith('on')){const fn=look(ctx,one(a.value));ch.removeAttribute(a.name);if(typeof fn==='function')onSet(ch,a.name.slice(2).toLowerCase(),fn);}
    else ch.setAttribute(a.name,sub(a.value,ctx));}
   walk(ch,ctx);}
 }
 function mount(page){const root=document.getElementById('p-'+page);const comp=new C[page]();
- const r=()=>{const open=[...root.querySelectorAll('details')].map(d=>d.open);const ctx=comp.renderVals()||{};const t=document.createElement('template');t.innerHTML=T[page];walk(t.content,ctx);root.replaceChildren(t.content);
+ const r=()=>{const open=[...root.querySelectorAll('details')].map(d=>d.open);const ctx=comp.renderVals()||{};const t=document.createElement('template');t.innerHTML=T[page];walk(t.content,ctx);if(root.firstChild)morphKids(root,t.content);else root.replaceChildren(t.content);
   root.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true;});paintPhotos(root);paintComments(page);};
  comp.__r=r;r();}
 Object.keys(T).forEach(mount);

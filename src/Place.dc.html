@@ -522,7 +522,7 @@ const MOVE = [
  { id: 'trees', name: 'Trees', sw: '#5E9E4B' }];
 const act = st.wsAct || { traffic: true, trees: true, food: true };
 const ti = st.wsT != null ? st.wsT : 3; const TM = D.TIMES[ti];
-const times = D.TIMES.map((t, i) => ({ clock: t.clock, name: t.name, on: i === ti ? 'true' : 'false', pick: () => this.setState({ wsT: i, wsNew: '*', wsNewAt: Date.now() }),
+const times = D.TIMES.map((t, i) => ({ clock: t.clock, name: t.name, on: i === ti ? 'true' : 'false', pick: () => this.setState({ wsT: i, wsNew: null }),
  dot: 'width:' + (i === ti ? 30 : 18) + 'px;height:' + (i === ti ? 30 : 18) + 'px;margin:' + (i === ti ? 0 : 6) + 'px 0;border-radius:50%;background:' + (i === ti ? '#1E1E1E' : '#FFFFFF') + ';border:2px solid #1E1E1E;position:relative;z-index:1;box-sizing:border-box' }));
 const timeLine = TM.name + ', ' + TM.clock + ': ' + TM.what + '.';
 const SITE = typeof location !== 'undefined' && !/claude/i.test(location.hostname);
@@ -559,22 +559,27 @@ const LC = ['#3FAE5A', '#F2C230', '#F0883A', '#D9483B'];
 const tlines = [];
 const HT = D.HOUR.traffic[ti], HN = D.HOUR.north[ti], HS = D.HOUR.south[ti];
 if (act.traffic) HT.map((lv, i) => [i * 16.667, 16.667, lv]).forEach(t => { [122, 150].forEach((y, k) => {
- tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + y + 'px;height:7px;background:' + LC[t[2]] + ';animation:' + [anim('traffic') ? 'dpWipe .9s ease-out ' + dly(t[0]) + ' both' : '', t[2] === 3 ? 'dpJam 1.4s ease-in-out infinite' : ''].filter(Boolean).join(',') );
+ tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + y + 'px;height:7px;background:' + LC[t[2]] + ';transition:background-color .9s ease ' + dly(t[0]) + ';animation:' + [anim('traffic') ? 'dpWipe .9s ease-out ' + dly(t[0]) + ' both' : '', t[2] === 3 ? 'dpJam 1.4s ease-in-out infinite' : ''].filter(Boolean).join(',') );
  tlines.push('position:absolute;z-index:2;left:' + t[0] + '%;width:calc(' + t[1] + '% + 0.6px);top:' + (y + 2) + 'px;height:3px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 18px);animation:' + (anim('traffic') ? 'dpWipe .9s ease-out ' + dly(t[0]) + ' both,' : '') + (k === 0 ? 'dpFlowE ' : 'dpFlowW ') + [0.9, 1.6, 2.6, 5][t[2]] + 's linear infinite'); }); });
 // parking
 const SC = ['#3E4C6D', '#B5483E', '#2B2B2B', '#8A97AD', '#D8D8D2', '#5C7A5C'];
 const PK = [];
 const KC = [];
+const NS = 18, SEL = (n) => { const o = {}; for (let j = 0; j < n; j++) o[Math.floor((j + 0.5) * NS / n)] = 1; return o; };
 if (act.park) [[HN, 104, 101], [HS, 176, 168]].forEach(([lv, y, cy], side) => lv.forEach((L, i) => {
- const n = [0, 4, 10, 18][L]; const a = i * 16.667 + 1.6, w = 16.667 - 3.2;
- for (let j = 0; j < n; j++) { const x = a + (j + 0.5) * w / n; const h = (i * 31 + j * 17 + side * 7) % 11;
-  PK.push([+x.toFixed(2), y + (h % 3) - 1, h % 6, -(9 + h % 12)]); }
- for (let j = 0; j < [0, 0, 1, 2][L]; j++) KC.push([+(a + w * (0.3 + j * 0.4)).toFixed(2), cy]); }));
-const scoot = PK.map(s => '--r:' + s[3] + 'deg;position:absolute;z-index:3;left:' + s[0] + '%;top:' + (s[1] - 5) + 'px;width:4px;height:10px;border-radius:2px;background:' + SC[s[2]] + ';box-shadow:0 0 0 0.5px rgba(30,30,30,.4);transform:rotate(' + s[3] + 'deg)' + (anim('park') ? ';animation:dpParkIn .45s ease-out ' + dly(s[0]) + ' both' : ''));
-const kcars = KC.map(c => 'position:absolute;z-index:3;left:calc(' + c[0] + '% - 10px);top:' + c[1] + 'px;width:20px;height:11px;border-radius:3px;background:#F4F3EE;border:1px solid #8E8E86;box-sizing:border-box' + (anim('park') ? ';animation:dpIn .5s ease-out ' + dly(c[0]) + ' both' : ''));
+ const on = SEL([0, 4, 10, 18][L]); const a = i * 16.667 + 1.6, w = 16.667 - 3.2;
+ for (let j = 0; j < NS; j++) { const x = a + (j + 0.5) * w / NS; const h = (i * 31 + j * 17 + side * 7) % 11;
+  PK.push([+x.toFixed(2), y + (h % 3) - 1, h % 6, -(9 + h % 12), !!on[j]]); }
+ for (let j = 0; j < 2; j++) KC.push([+(a + w * (0.3 + j * 0.4)).toFixed(2), cy, j < [0, 0, 1, 2][L]]); }));
+const fade = (x, vis) => ';opacity:' + (vis ? 1 : 0) + ';transition:opacity .7s ease ' + dly(x);
+const scoot = PK.map(s => '--r:' + s[3] + 'deg;position:absolute;z-index:3;left:' + s[0] + '%;top:' + (s[1] - 5) + 'px;width:4px;height:10px;border-radius:2px;background:' + SC[s[2]] + ';box-shadow:0 0 0 0.5px rgba(30,30,30,.4);transform:rotate(' + s[3] + 'deg)' + fade(s[0], s[4]) + (anim('park') && s[4] ? ';animation:dpParkIn .45s ease-out ' + dly(s[0]) + ' both' : ''));
+const kcars = KC.map(c => 'position:absolute;z-index:3;left:calc(' + c[0] + '% - 10px);top:' + c[1] + 'px;width:20px;height:11px;border-radius:3px;background:#F4F3EE;border:1px solid #8E8E86;box-sizing:border-box' + fade(c[0], c[2]) + (anim('park') && c[2] ? ';animation:dpIn .5s ease-out ' + dly(c[0]) + ' both' : ''));
 // crowds
 const PC = ['#C2524A', '#3E5C8A', '#E0A43A', '#6B4E8A', '#2F2F2F', '#D97B9A', '#4E8A6B', '#8A6B4E', '#E8E2D0'];
-const people = act.crowd ? D.PEOPLE.filter(p => p[6] < (1.4 + Math.pow(TM.k[p[5]], 1.3) * 10) / 11.4).map(p => 'position:absolute;z-index:4;left:calc(' + p[0] + '% - 3px);top:' + (p[1] - 3) + 'px;width:6px;height:6px;border-radius:50%;background:' + PC[p[2]] + ';box-shadow:0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(30,30,30,.35);animation:' + (anim('crowd') ? 'dpIn .6s ease-out ' + dly(p[0]) + ' both,' : '') + 'dpWalk ' + p[3] + 's ease-in-out -' + p[4] + 's infinite') : [];
+const ROADY = (p, i) => { if (p[0] >= 83.333) return p[1] > 100 && p[1] < 180 ? (p[1] < 140 ? 92 + (i % 6) : 182 + (i % 8)) : p[1];
+ if (p[1] > 100 && p[1] < 180) return p[1]; return p[0] >= 33.333 && i % 5 < 2 ? 106 + ((i * 37) % 68) : p[1]; };
+const people = act.crowd ? D.PEOPLE.map((p, i) => { const vis = p[6] < (1.4 + Math.pow(TM.k[p[5]], 1.3) * 10) / 11.4; const y = ROADY(p, i);
+ return 'position:absolute;z-index:4;left:calc(' + p[0] + '% - 3px);top:' + (y - 3) + 'px;width:6px;height:6px;border-radius:50%;background:' + PC[p[2]] + ';box-shadow:0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(30,30,30,.35);opacity:' + (vis ? 1 : 0) + ';transition:opacity .8s ease ' + dly(p[0]) + ';animation:' + (anim('crowd') && vis ? 'dpIn .6s ease-out ' + dly(p[0]) + ' both,' : '') + 'dpWalk ' + p[3] + 's ease-in-out -' + p[4] + 's infinite'; }) : [];
 // places
 const vis = D.ITEMS.map((h, i) => ({ ...h, i })).filter(h => act[h.cat]);
 let si = st.wsSel;
@@ -631,8 +636,8 @@ const groups = D.CATS.filter(c => act[c.id]).map(c => { const its = D.ITEMS.map(
 // readouts
 const P = ['A', 'B', 'C', 'D', 'E', 'F'];
 const bars = (a, b, ca, cb) => { const mx = Math.max(...a, ...(b || [0])) || 1; return P.map((p, i) => ({ p,
- s1: 'flex:1;height:' + Math.max(2, Math.round(a[i] / mx * 52)) + 'px;background:' + ca,
- s2: b ? 'flex:1;height:' + Math.max(2, Math.round(b[i] / mx * 52)) + 'px;background:' + cb : 'display:none' })); };
+ s1: 'flex:1;transition:height .6s ease,background-color .6s ease;height:' + Math.max(2, Math.round(a[i] / mx * 52)) + 'px;background:' + ca,
+ s2: b ? 'flex:1;transition:height .6s ease;height:' + Math.max(2, Math.round(b[i] / mx * 52)) + 'px;background:' + cb : 'display:none' })); };
 
 const WT = WOMEN_T[ti]; const wAvg = Math.round(WT.reduce((a, b) => a + b, 0) / 6 * 100); const wMax = WT.indexOf(Math.max(...WT));
 const whoLine = 'About ' + wAvg + '% of the crowd are women, most in Part ' + 'ABCDEF'[wMax] + ' (' + Math.round(WT[wMax] * 100) + '%).';
@@ -641,8 +646,8 @@ const mixNow = MIX.filter(m => m.t === ti && !seenM[m.n] && (seenM[m.n] = 1)).ma
 if (typeof window !== 'undefined' && window.dpAudio) window.dpAudio(lis ? mixNow : [], () => this.setState({ listen: false }));
 const listen = { toggleListen: () => this.setState({ listen: !lis }), listenOn: lis ? 'true' : 'false', listening: lis, notListening: !lis, listenBg: lis ? '#1E1E1E' : 'transparent', listenFg: lis ? '#FFFCF3' : '#1E1E1E' };
 const lvBars = (a, b, mx, ca, cb) => P.map((p, i) => ({ p,
- s1: 'flex:1;height:' + Math.max(2, Math.round((a[i] + (b ? 0 : 1)) / (mx + (b ? 0 : 1)) * 52)) + 'px;background:' + ca(a[i]),
- s2: b ? 'flex:1;height:' + Math.max(2, Math.round(b[i] / mx * 52)) + 'px;background:' + cb(b[i]) : 'display:none' }));
+ s1: 'flex:1;transition:height .6s ease,background-color .6s ease;height:' + Math.max(2, Math.round((a[i] + (b ? 0 : 1)) / (mx + (b ? 0 : 1)) * 52)) + 'px;background:' + ca(a[i]),
+ s2: b ? 'flex:1;transition:height .6s ease;height:' + Math.max(2, Math.round(b[i] / mx * 52)) + 'px;background:' + cb(b[i]) : 'display:none' }));
 const listP = (ix) => ix.length === 1 ? 'Part ' + P[ix[0]] : 'Parts ' + ix.slice(0, -1).map(i => P[i]).join(', ') + ' and ' + P[ix[ix.length - 1]];
 const byLv = (arr, lv) => arr.map((v, i) => v === lv ? i : -1).filter(i => i >= 0);
 const tParts = [3, 2, 1, 0].map(lv => [lv, byLv(HT, lv)]).filter(([, ix]) => ix.length);
@@ -653,7 +658,7 @@ const parkText = (packed.length ? 'Kerbs are packed in ' + listP(packed) + (rowe
 const RD = {
  traffic: { name: 'Traffic', sw: 'linear-gradient(90deg,#3FAE5A,#F2C230,#F0883A,#D9483B)', text: trafficText, bars: lvBars(HT, null, 3, (v) => LC[v]), key: 'By part: easy, moderate, busy or jammed at this hour.' },
  park: { name: 'Parked vehicles', sw: '#3E4C6D', text: parkText, bars: lvBars(HN, HS, 3, () => '#8A97AD', () => '#3E4C6D'), key: 'By part: how full the north kerb (light) and south kerb (dark) are at this hour, from none to packed.' },
- crowd: { name: 'Crowds', sw: '#A98BD6', text: 'Taller bars are busier at this hour. ' + whoLine, bars: P.map((p, i) => ({ p, s1: 'flex:1;height:' + Math.max(2, Math.round(TM.k[i] * 52)) + 'px;background:#A98BD6', s2: 'display:none' })), key: 'By part: how crowded, from the team\'s day and night street surveys. The tallest bar is the most crowded any part gets.' },
+ crowd: { name: 'Crowds', sw: '#A98BD6', text: 'Taller bars are busier at this hour. ' + whoLine, bars: P.map((p, i) => ({ p, s1: 'flex:1;transition:height .6s ease,background-color .6s ease;height:' + Math.max(2, Math.round(TM.k[i] * 52)) + 'px;background:#A98BD6', s2: 'display:none' })), key: 'By part: how crowded, from the team\'s day and night street surveys. The tallest bar is the most crowded any part gets.' },
  trees: { name: 'Trees', sw: '#5E9E4B', text: 'There is almost no shade until Kamaraj Rd. The last stretch to St. John&#39;s Rd is lined with trees.'.replace('&#39;', '\u2019'), bars: bars(D.SUM.trees.a, null, '#5E9E4B'), key: 'By part: share of each view that is foliage.' } };
 const reads = MOVE.filter(m => act[m.id]).map(m => ({ ...RD[m.id], sw: 'width:12px;height:12px;border-radius:50%;background:' + RD[m.id].sw }));
 return { ...listen, indStyle: 'position:absolute;z-index:0;top:4px;bottom:4px;left:calc(4px + ' + ti + ' * ((100% - 24px) / 5 + 4px));width:calc((100% - 24px) / 5);border-radius:26px;background:#1E1E1E;box-shadow:0 2px 6px rgba(30,30,30,.18)', labels, lmarks, zlabels, legend: act.traffic ? [['Easy', LC[0]], ['Moderate', LC[1]], ['Busy', LC[2]], ['Jammed', LC[3]]].map(([n, c]) => ({ n, sw: 'width:22px;height:7px;border-radius:2px;background:' + c })) : [], hasLegend: !!act.traffic, times, timeLine, moveF, placeF, crosses, blocks, zones, trees, tlines, scoot, kcars, people, dots, hasTag, tagStyle, tagText,
