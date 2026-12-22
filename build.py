@@ -83,7 +83,7 @@ for f, page in PAGES:
         sec = sec.replace('<input type="text" placeholder="Anonymous"', '<input type="text" maxlength="60" data-cname placeholder="Anonymous"')
         sec = sec.replace('<textarea rows="4"', '<textarea rows="4" maxlength="1200" data-ctext')
         sec = sec.replace('<span style="font-size:13px;color:#5C5C5C">Be kind. Comments are public.</span>', '<span data-cmsg role="status" style="font-size:13px;color:#5C5C5C">Be kind. Comments are public.</span>')
-        sec = sec.replace('<button type="button" style="font:inherit;font-size:15px;font-weight:500;background:#E8756B', '<button type="button" data-cpost style="font:inherit;font-size:15px;font-weight:500;background:#E8756B')
+        sec = sec.replace('<button type="button" style="font:inherit;font-size:15px;font-weight:500;background:#F1E59A', '<button type="button" data-cpost style="font:inherit;font-size:15px;font-weight:500;background:#F1E59A')
         k = sec.index('<div class="lb">3 comments</div>')
         sec = sec[:k] + '<div class="lb" data-ccount>Comments</div><div data-clist style="display:flex;flex-direction:column;max-width:760px;margin-top:8px"><p style="margin:20px 0 0;font-size:15px;color:#5C5C5C">Loading comments…</p></div></div></div>'
         assert all(x in sec for x in ['data-cname','data-ctext','data-cmsg','data-cpost'])
