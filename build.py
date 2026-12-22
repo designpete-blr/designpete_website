@@ -83,7 +83,7 @@ for f, page in PAGES:
         sec = sec.replace('<input type="text" placeholder="Anonymous"', '<input type="text" maxlength="60" data-cname placeholder="Anonymous"')
         sec = sec.replace('<textarea rows="4"', '<textarea rows="4" maxlength="1200" data-ctext')
         sec = sec.replace('<span style="font-size:13px;color:#5C5C5C">Be kind. Comments are public.</span>', '<span data-cmsg role="status" style="font-size:13px;color:#5C5C5C">Be kind. Comments are public.</span>')
-        sec = sec.replace('<button type="button" style="font:inherit;font-size:15px;font-weight:500;background:#EAC84E', '<button type="button" data-cpost style="font:inherit;font-size:15px;font-weight:500;background:#EAC84E')
+        sec = sec.replace('<button type="button" style="font:inherit;font-size:15px;font-weight:500;background:#E8756B', '<button type="button" data-cpost style="font:inherit;font-size:15px;font-weight:500;background:#E8756B')
         k = sec.index('<div class="lb">3 comments</div>')
         sec = sec[:k] + '<div class="lb" data-ccount>Comments</div><div data-clist style="display:flex;flex-direction:column;max-width:760px;margin-top:8px"><p style="margin:20px 0 0;font-size:15px;color:#5C5C5C">Loading comments…</p></div></div></div>'
         assert all(x in sec for x in ['data-cname','data-ctext','data-cmsg','data-cpost'])
@@ -111,10 +111,10 @@ function paintPhotos(root){root.querySelectorAll('[data-img]').forEach(el=>{cons
   el.classList.add('has-img');el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');if(lab)lab.style.visibility='hidden';return;}
  if(el.querySelector('.phid'))return;const t=document.createElement('b');t.className='phid';t.textContent=NAME[id]||id;t.title=id;
  if(lab){lab.prepend(t);}else{t.style.cssText='position:absolute;top:10px;left:10px';if(getComputedStyle(el).position==='static')el.style.position='relative';el.append(t);}});
-root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=DARK[id]||IMG[id];if(!src)return;const st=el.style;
+root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=IMG[id];if(!src)return;const st=el.style;
  st.backgroundColor='transparent';st.backgroundImage='url("'+src+'")';st.backgroundSize='contain';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';st.backgroundOrigin='content-box';st.padding='4px';st.color='transparent';st.borderColor='transparent';
  el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');});}
-const COLS=['#EFC7BB','#EAC84E','#30C8F4'];
+const COLS=['#E8756B','#F1E59A','#3D7CFF','#AAB49E'];
 const SB='https://cfktbnoftxvbpnmruutn.supabase.co/rest/v1/comments',SBK='sb_publishable_2-x3CvW5c5uvFsqSBmuLQQ_rfS9L97L';
 let CDATA=null,CERR=false;
 function paintComments(page){const root=document.getElementById('p-'+page);const sec=root&&root.querySelector('#comments');if(!sec)return;
@@ -124,9 +124,9 @@ function paintComments(page){const root=document.getElementById('p-'+page);const
  const items=CDATA.filter(c=>c.page===page).sort((a,b)=>(b.at||0)-(a.at||0));
  if(cnt)cnt.textContent=items.length===1?'1 comment':items.length+' comments';
  if(!items.length){const p=document.createElement('p');p.style.cssText='margin:20px 0 0;font-size:15px;color:#5C5C5C';p.textContent='No comments yet. Be the first to share a thought.';list.append(p);return;}
- items.forEach((c,i)=>{const row=document.createElement('div');row.style.cssText='padding:28px 0;border-bottom:1px solid #E6E2D8;display:flex;flex-direction:column;gap:10px';
+ items.forEach((c,i)=>{const row=document.createElement('div');row.style.cssText='padding:28px 0;border-bottom:1px solid #D5DACF;display:flex;flex-direction:column;gap:10px';
   const head=document.createElement('div');head.style.cssText='display:flex;align-items:center;gap:12px';
-  const dot=document.createElement('span');dot.setAttribute('aria-hidden','true');dot.style.cssText='width:40px;height:40px;border-radius:50%;flex:none;background:'+COLS[i%3];
+  const dot=document.createElement('span');dot.setAttribute('aria-hidden','true');dot.style.cssText='width:40px;height:40px;border-radius:50%;flex:none;background:'+COLS[i%4];
   const who=document.createElement('div');const nm=document.createElement('div');nm.style.cssText='font-size:16px;font-weight:600';nm.textContent=(c.name||'').trim()||'Anonymous';
   const dt=document.createElement('div');dt.style.cssText='font-size:13px;color:#5C5C5C;margin-top:2px';dt.textContent=c.at?new Date(c.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
   who.append(nm,dt);head.append(dot,who);
@@ -222,8 +222,8 @@ page_html = f'''<!DOCTYPE html>
 <title>Designpete Bengaluru</title>
 <style>
 :root{{color-scheme:light}}
-html{{background:#FFFCF3;scroll-padding-top:24px}}
-body{{margin:0;background:#FFFCF3;color:#1E1E1E;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip}}
+html{{background:#FFFFFF;scroll-padding-top:24px}}
+body{{margin:0;background:#FFFFFF;color:#1E1E1E;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip}}
 *{{box-sizing:border-box}}
 img{{max-width:100%}}
 .page{{display:none}}.page.on{{display:block}}
@@ -231,9 +231,9 @@ img{{max-width:100%}}
 .page header{{position:sticky!important;top:0;z-index:50!important;transition:transform .28s ease}}
 body.hdr-hide .page header{{transform:translateY(-100%)}}
 @media(prefers-reduced-motion:reduce){{.page header{{transition:none}}}}
-.phid{{display:inline-block;margin-right:6px;padding:2px 6px;background:#1E1E1E;color:#FFFCF3;font:700 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;z-index:2}}
+.phid{{display:inline-block;margin-right:6px;padding:2px 6px;background:#1E1E1E;color:#FFFFFF;font:700 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;z-index:2}}
 a,button{{transition:background-color .15s,color .15s,border-color .15s,opacity .15s}}
-a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #1E1E1E;outline-offset:3px}}
+a:focus-visible,button:focus-visible,summary:focus-visible{{outline:3px solid #3D7CFF;outline-offset:3px}}
 {chr(10).join(css_all)}
 @media(max-width:760px){{.page *{{max-width:100%}}}}
 </style>
