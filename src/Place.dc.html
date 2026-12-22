@@ -155,10 +155,10 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 
 <div style="margin-top:40px;overflow-x:auto"><div style="position:relative;min-width:900px;padding:0 30px">
 <div role="group" aria-label="Top view of Veerapillai Street" style="position:relative;height:272px">
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:86px;height:14px;background:#EEF6F4"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:180px;height:14px;background:#EEF6F4"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:100px;height:80px;background:#DDECE9;border-top:2px solid #AAB49E;border-bottom:2px solid #AAB49E;box-sizing:border-box"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:139px;height:2px;background-image:repeating-linear-gradient(90deg,#FFFFFF 0 14px,transparent 14px 28px)"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:86px;height:14px;background:#FDFAF0"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:180px;height:14px;background:#FDFAF0"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:100px;height:80px;background:#FBF3DB;border-top:2px solid #D9CDA6;border-bottom:2px solid #D9CDA6;box-sizing:border-box"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:139px;height:2px;background-image:repeating-linear-gradient(90deg,#D9CDA6 0 14px,transparent 14px 28px)"></div>
 <sc-for list="{{ws.crosses}}" as="x" hint-placeholder-count="7"><div aria-hidden="true" style="{{x.strip}}"></div><span style="{{x.label}}">{{x.name}}</span></sc-for>
 <sc-for list="{{ws.blocks}}" as="b" hint-placeholder-count="12"><div aria-hidden="true" style="{{b}}"></div></sc-for>
 <sc-for list="{{ws.zones}}" as="z" hint-placeholder-count="3"><button type="button" class="dpa" onClick="{{z.pick}}" aria-pressed="{{z.on}}" aria-label="{{z.aria}}" style="{{z.style}}"><span style="{{z.tx}}">{{z.label}}</span></button></sc-for>
@@ -549,8 +549,8 @@ const allIds = MOVE.map(m => m.id).concat(D.CATS.map(c => c.id));
 const X = [0, 16.667, 33.333, 50, 66.667, 83.333, 100];
 const HW = D.CROSS.map(n => /Narayan Pillai|Kamaraj/.test(n) ? 18 : 12);
 const crosses = D.CROSS.map((n, i) => ({ name: n,
- strip: (() => { const big = HW[i] > 12; const w = HW[i] * 2; const e = big ? '#AAB49E' : '#AAB49E'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
-  return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? 'linear-gradient(#C6DEDA 0 78px,#DDECE9 78px 158px,#C6DEDA 158px)' : '#DDECE9') + ';z-index:1'; })(),
+ strip: (() => { const big = HW[i] > 12; const w = HW[i] * 2; const e = '#D9CDA6'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
+  return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? 'linear-gradient(#F3E6BF 0 78px,#FBF3DB 78px 158px,#F3E6BF 158px)' : '#FBF3DB') + ';z-index:1'; })(),
  label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (HW[i] > 12 ? 'color:#1E1E1E;font-weight:700;' : 'color:#5C5C5C;') + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
 const blocks = [];
 for (let i = 0; i < 6; i++) { [[30, 56], [194, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + ' + (HW[i] + 2) + 'px);width:calc(16.667% - ' + (HW[i] + HW[i + 1] + 4) + 'px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #D5DACF;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEF6F4 22px 23px)')); }
