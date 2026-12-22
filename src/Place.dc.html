@@ -155,10 +155,10 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 
 <div style="margin-top:40px;overflow-x:auto"><div style="position:relative;min-width:900px;padding:0 30px">
 <div role="group" aria-label="Top view of Veerapillai Street" style="position:relative;height:272px">
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:86px;height:14px;background:#FDFAF0"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:180px;height:14px;background:#FDFAF0"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:100px;height:80px;background:#FBF3DB;border-top:2px solid #D9CDA6;border-bottom:2px solid #D9CDA6;box-sizing:border-box"></div>
-<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:139px;height:2px;background-image:repeating-linear-gradient(90deg,#D9CDA6 0 14px,transparent 14px 28px)"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:86px;height:14px;background:#F9F8F6"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:180px;height:14px;background:#F9F8F6"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:100px;height:80px;background:#F1F0ED;border-top:2px solid #CDCBC5;border-bottom:2px solid #CDCBC5;box-sizing:border-box"></div>
+<div aria-hidden="true" style="position:absolute;left:-30px;right:-30px;top:139px;height:2px;background-image:repeating-linear-gradient(90deg,#CDCBC5 0 14px,transparent 14px 28px)"></div>
 <sc-for list="{{ws.crosses}}" as="x" hint-placeholder-count="7"><div aria-hidden="true" style="{{x.strip}}"></div><span style="{{x.label}}">{{x.name}}</span></sc-for>
 <sc-for list="{{ws.blocks}}" as="b" hint-placeholder-count="12"><div aria-hidden="true" style="{{b}}"></div></sc-for>
 <sc-for list="{{ws.zones}}" as="z" hint-placeholder-count="3"><button type="button" class="dpa" onClick="{{z.pick}}" aria-pressed="{{z.on}}" aria-label="{{z.aria}}" style="{{z.style}}"><span style="{{z.tx}}">{{z.label}}</span></button></sc-for>
@@ -549,8 +549,8 @@ const allIds = MOVE.map(m => m.id).concat(D.CATS.map(c => c.id));
 const X = [0, 16.667, 33.333, 50, 66.667, 83.333, 100];
 const HW = D.CROSS.map(n => /Narayan Pillai|Kamaraj/.test(n) ? 18 : 12);
 const crosses = D.CROSS.map((n, i) => ({ name: n,
- strip: (() => { const big = HW[i] > 12; const w = HW[i] * 2; const e = '#D9CDA6'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
-  return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? 'linear-gradient(#F3E6BF 0 78px,#FBF3DB 78px 158px,#F3E6BF 158px)' : '#FBF3DB') + ';z-index:1'; })(),
+ strip: (() => { const big = HW[i] > 12; const w = HW[i] * 2; const e = '#CDCBC5'; const g = 'linear-gradient(' + e + ' 0 78px,transparent 78px 158px,' + e + ' 158px)';
+  return 'position:absolute;left:calc(' + X[i] + '% - ' + w / 2 + 'px);width:' + w + 'px;top:22px;height:238px;box-sizing:border-box;background:' + g + ' left top/2px 100% no-repeat,' + g + ' right top/2px 100% no-repeat,' + (big ? 'linear-gradient(#E5E3DE 0 78px,#F1F0ED 78px 158px,#E5E3DE 158px)' : '#F1F0ED') + ';z-index:1'; })(),
  label: 'position:absolute;top:0;white-space:nowrap;font-size:12px;line-height:16px;' + (HW[i] > 12 ? 'color:#1E1E1E;font-weight:700;' : 'color:#5C5C5C;') + (i === 0 ? 'left:-30px' : i === 6 ? 'right:-30px' : 'left:' + X[i] + '%;transform:translateX(-50%)') }));
 const blocks = [];
 for (let i = 0; i < 6; i++) { [[30, 56], [194, 56]].forEach(([t, h]) => blocks.push('position:absolute;left:calc(' + X[i] + '% + ' + (HW[i] + 2) + 'px);width:calc(16.667% - ' + (HW[i] + HW[i + 1] + 4) + 'px);top:' + t + 'px;height:' + h + 'px;box-sizing:border-box;background:#FFFFFF;border:1px solid #D5DACF;background-image:repeating-linear-gradient(90deg,transparent 0 22px,#EEF6F4 22px 23px)')); }
@@ -558,7 +558,7 @@ const ent = (x) => (0.1 + x * 0.012).toFixed(2) + 's';
 // trees
 const trees = act.trees ? D.TREES.map(t => 'position:absolute;z-index:3;left:calc(' + t[0] + '% - ' + t[2] / 2 + 'px);top:' + (t[1] - t[2] / 2) + 'px;width:' + t[2] + 'px;height:' + t[2] + 'px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#CCD3C5 0,#AAB49E 45%,#8D987F 100%);box-shadow:0 3px 6px rgba(30,30,30,.22);opacity:.95;animation:' + (anim('trees') ? 'dpTreeIn .7s cubic-bezier(.2,.8,.2,1) ' + dly(t[0]) + ' both,dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out ' + dly(t[0], 0.7) + ' infinite' : 'dpSway ' + (4 + (t[0] % 3)).toFixed(1) + 's ease-in-out -' + (t[0] % 4).toFixed(1) + 's infinite')) : [];
 // traffic: lanes coloured by how heavy the moving traffic was
-const LC = ['#8D987F', '#E0CB5E', '#E9A468', '#E8756B'];
+const LC = ['#6FA36A', '#F2CC3D', '#EE8636', '#CF3F38'];
 const tlines = [];
 const HT = D.HOUR.traffic[ti], HN = D.HOUR.north[ti], HS = D.HOUR.south[ti];
 if (act.traffic) HT.map((lv, i) => [i * 16.667, 16.667, lv]).forEach(t => { [122, 150].forEach((y, k) => {
@@ -661,7 +661,7 @@ const pk = (lv) => P.map((p, i) => (HN[i] === lv ? 'n' : '') + (HS[i] === lv ? '
 const packed = pk(3), rowed = pk(2).filter(i => packed.indexOf(i) < 0);
 const parkText = (packed.length ? 'Kerbs are packed in ' + listP(packed) + (rowed.length ? ', with a row of parked vehicles in ' + listP(rowed) : '') + '.' : rowed.length ? 'A row of parked vehicles in ' + listP(rowed) + '.' : 'Little parking at this hour.') + (HN[5] + HS[5] === 0 ? ' Past Kamaraj Rd, no-parking signs keep the kerbs clear.' : '');
 const RD = {
- traffic: { name: 'Traffic', sw: 'linear-gradient(90deg,#8D987F,#E0CB5E,#E9A468,#E8756B)', text: trafficText, bars: lvBars(HT, null, 3, (v) => LC[v]), key: 'By part: easy, moderate, busy or jammed at this hour.' },
+ traffic: { name: 'Traffic', sw: 'linear-gradient(90deg,#6FA36A,#F2CC3D,#EE8636,#CF3F38)', text: trafficText, bars: lvBars(HT, null, 3, (v) => LC[v]), key: 'By part: easy, moderate, busy or jammed at this hour.' },
  park: { name: 'Parked vehicles', sw: '#1F4FB8', text: parkText, bars: lvBars(HN, HS, 3, () => '#9DBDFF', () => '#1F4FB8'), key: 'By part: how full the north kerb (light) and south kerb (dark) are at this hour, from none to packed.' },
  crowd: { name: 'Crowds', sw: '#3D7CFF', text: 'Taller bars are busier at this hour. ' + whoLine, bars: P.map((p, i) => ({ p, s1: 'flex:1;transition:height .6s ease,background-color .6s ease;height:' + Math.max(2, Math.round(TM.k[i] * 52)) + 'px;background:#3D7CFF', s2: 'display:none' })), key: 'By part: how crowded, from the team\'s day and night street surveys. The tallest bar is the most crowded any part gets.' },
  trees: { name: 'Trees', sw: '#8D987F', text: 'There is almost no shade until Kamaraj Rd. The last stretch to St. John&#39;s Rd is lined with trees.'.replace('&#39;', '\u2019'), bars: bars(D.SUM.trees.a, null, '#8D987F'), key: 'By part: share of each view that is foliage.' } };
