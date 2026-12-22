@@ -114,7 +114,7 @@ function paintPhotos(root){root.querySelectorAll('[data-img]').forEach(el=>{cons
 root.querySelectorAll('[data-logo]').forEach(el=>{const id=el.dataset.logo,src=DARK[id]||IMG[id];if(!src)return;const st=el.style;
  st.backgroundColor='transparent';st.backgroundImage='url("'+src+'")';st.backgroundSize='contain';st.backgroundPosition='center';st.backgroundRepeat='no-repeat';st.backgroundOrigin='content-box';st.padding='4px';st.color='transparent';st.borderColor='transparent';
  el.setAttribute('role','img');el.setAttribute('aria-label',ALT[id]||'');});}
-const COLS=['#E8756B','#F1E59A','#3D7CFF','#AAB49E'];
+const COLS=['#DDECE9','#F1E59A','#3D7CFF','#AAB49E'];
 const SB='https://cfktbnoftxvbpnmruutn.supabase.co/rest/v1/comments',SBK='sb_publishable_2-x3CvW5c5uvFsqSBmuLQQ_rfS9L97L';
 let CDATA=null,CERR=false;
 function paintComments(page){const root=document.getElementById('p-'+page);const sec=root&&root.querySelector('#comments');if(!sec)return;
