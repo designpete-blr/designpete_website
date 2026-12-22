@@ -632,7 +632,7 @@ let sel = null;
 if (S) { const a = S.kind === 'dot' ? S.x : S.x1, b = S.kind === 'dot' ? S.x : S.x2; let p0 = partIdx(a), p1 = partIdx(b - 0.01);
  if (a === b && Math.abs(a / 16.667 - Math.round(a / 16.667)) < 0.05) { const k = Math.round(a / 16.667); p0 = Math.max(0, k - 1); p1 = Math.min(5, k); }
  sel = { ...S, catName: CAT[S.cat].name, from: D.CROSS[p0], to: D.CROSS[p1 + 1], seen: (isOpen(si) ? '' : 'Closed at ' + TM.clock)  }; }
-const selCard = S ? 'background:#DDECE9;padding:28px' : '';
+const selCard = S ? 'background:' + hex(CAT[S.cat].dot, S.cat === 'sign' ? 0.12 : 0.28) + ';padding:28px' : '';
 const groups = D.CATS.filter(c => act[c.id]).map(c => { const its = D.ITEMS.map((h, i) => ({ ...h, i })).filter(h => h.cat === c.id);
  return { name: c.name, count: its.length + (its.length === 1 ? ' place' : ' places'), sw: 'width:14px;height:14px;border-radius:50%;background:' + c.dot,
  items: its.map(h => { const on = h.i === si; const op = isOpen(h.i); return { name: h.name, part: h.part, pick: pick(h.i), on: on ? 'true' : 'false',
