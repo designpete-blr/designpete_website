@@ -194,7 +194,7 @@ header:has(.mm-t:hover) .mm-p,.mm-p:hover,header:has(.mm-t:focus-visible) .mm-p,
 <div style="{{ws.selCard}}">
 <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1E1E1E">{{ws.sel.catName}} · Part {{ws.sel.part}}</div>
 <h4 style="margin:10px 0 0;font-size:26px;line-height:1.15;font-weight:500">{{ws.sel.name}}</h4>
-<div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(30,30,30,.25);font-size:13px;color:#1E1E1E;display:flex;flex-direction:column;gap:4px"><span>Between {{ws.sel.from}} and {{ws.sel.to}}</span><span style="color:#4A4A47">{{ws.sel.seen}}</span></div>
+<div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(30,30,30,.25);font-size:13px;color:#1E1E1E;display:flex;flex-direction:column;gap:4px"><span>Between {{ws.sel.from}} and {{ws.sel.to}}</span><sc-if value="{{ws.sel.seen}}" hint-placeholder-val="{{ false }}"><span style="color:#4A4A47">{{ws.sel.seen}}</span></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{ws.noSel}}" hint-placeholder-val="{{ false }}"><div style="border:1px dashed #AAB49E;padding:28px;font-size:15px;line-height:1.55;color:#5C5C5C">Turn on something under What's here, then pick a marker on the map or a name in the list.</div></sc-if>
@@ -631,7 +631,7 @@ const partIdx = (x) => Math.max(0, Math.min(5, Math.floor(x / 16.667 + 1e-6)));
 let sel = null;
 if (S) { const a = S.kind === 'dot' ? S.x : S.x1, b = S.kind === 'dot' ? S.x : S.x2; let p0 = partIdx(a), p1 = partIdx(b - 0.01);
  if (a === b && Math.abs(a / 16.667 - Math.round(a / 16.667)) < 0.05) { const k = Math.round(a / 16.667); p0 = Math.max(0, k - 1); p1 = Math.min(5, k); }
- sel = { ...S, catName: CAT[S.cat].name, from: D.CROSS[p0], to: D.CROSS[p1 + 1], seen: (isOpen(si) ? '' : 'Closed at ' + TM.clock + '. ') + (S.src ? 'From the ' + S.src : S.kind === 'dot' ? 'Seen at frame ' + S.f + ' of the 360 ride' : 'Seen across frames ' + S.f + '–' + S.f1 + ' of the 360 ride') }; }
+ sel = { ...S, catName: CAT[S.cat].name, from: D.CROSS[p0], to: D.CROSS[p1 + 1], seen: (isOpen(si) ? '' : 'Closed at ' + TM.clock)  }; }
 const selCard = S ? 'background:' + hex(CAT[S.cat].dot, S.cat === 'sign' ? 0.12 : 0.28) + ';padding:28px' : '';
 const groups = D.CATS.filter(c => act[c.id]).map(c => { const its = D.ITEMS.map((h, i) => ({ ...h, i })).filter(h => h.cat === c.id);
  return { name: c.name, count: its.length + (its.length === 1 ? ' place' : ' places'), sw: 'width:14px;height:14px;border-radius:50%;background:' + c.dot,
